@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>StudyFi Trend Radar · 2026-12-17</title>
+<style>
+:root{
+  --paper:#f6f7f9; --ink:#15171d; --ink-soft:#545a66; --dim:#8b909c;
+  --line:#e7e9ee; --line-soft:#eef0f3; --card:#ffffff;
+  --accent:#6d5efc; --accent-soft:#efedfe; --chip-bg:#eef0f4; --radius:9px;
+  --shadow:0 1px 2px rgba(18,20,26,.05), 0 1px 1px rgba(18,20,26,.03);
+  --heat-1:#e8564a; --heat-2:#f0913a; --heat-3:#3b82c4;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0f1014; --ink:#e7e9ef; --ink-soft:#a6abb8; --dim:#6d727e;
+    --line:#232630; --line-soft:#1b1d25; --card:#16181f;
+    --accent:#8b7dff; --accent-soft:#1e1b2e; --chip-bg:#1d2028;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="light"]{
+  --paper:#f6f7f9; --ink:#15171d; --ink-soft:#545a66; --dim:#8b909c;
+  --line:#e7e9ee; --line-soft:#eef0f3; --card:#ffffff;
+  --accent:#6d5efc; --accent-soft:#efedfe; --chip-bg:#eef0f4;
+  --shadow:0 1px 2px rgba(18,20,26,.05), 0 1px 1px rgba(18,20,26,.03);
+}
+:root[data-theme="dark"]{
+  --paper:#0f1014; --ink:#e7e9ef; --ink-soft:#a6abb8; --dim:#6d727e;
+  --line:#232630; --line-soft:#1b1d25; --card:#16181f;
+  --accent:#8b7dff; --accent-soft:#1e1b2e; --chip-bg:#1d2028;
+  --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--font); font-size:15px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:800px; margin:0 auto; padding:0 24px 72px}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono); font-size:.85em; background:var(--chip-bg); padding:1px 6px; border-radius:5px}
+
+.top{
+  max-width:800px; margin:0 auto; padding:34px 24px 24px;
+}
+.brand{display:flex; align-items:center; gap:11px}
+.mark{
+  width:32px; height:32px; border-radius:9px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center; color:#fff;
+  background:var(--accent);
+}
+.mark svg{width:18px; height:18px}
+.logo{font-size:20px; font-weight:700; letter-spacing:-.02em}
+.tag{font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--dim); font-weight:600}
+.head-meta{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:16px; font-size:13px; color:var(--ink-soft)}
+.head-meta .date{font-family:var(--mono); font-variant-numeric:tabular-nums}
+.head-meta strong{color:var(--ink); font-weight:650}
+.budget{font-family:var(--mono); font-size:12px; color:var(--dim)}
+
+section{margin-top:56px}
+h2{font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+  color:var(--ink-soft); margin:0 0 4px; text-wrap:balance}
+.sub{margin:0 0 22px; color:var(--dim); font-size:13px; max-width:60ch; line-height:1.5}
+.quiet{color:var(--dim); font-style:italic; font-size:13.5px}
+
+/* --- Trend Radar --- */
+.dot{width:32px;height:32px;border-radius:9px;background:var(--accent);flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;color:#fff}
+.dot svg{width:17px;height:17px}
+.brand h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--dim);font-weight:600}
+
+.slabel{display:flex;align-items:baseline;gap:10px;margin:0 0 5px}
+.slabel h2{margin:0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft)}
+.count{font-size:12px;color:var(--dim);font-family:var(--mono)}
+.sdesc{margin:0 0 8px;font-size:13px;color:var(--dim);max-width:58ch;line-height:1.5}
+
+.rgroup{display:flex;align-items:baseline;gap:10px;margin:26px 0 2px}
+.rflag{font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+
+.radar .trend{display:flex;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
+.radar .trend:last-child{border-bottom:0}
+.rank{flex:0 0 auto;width:34px;font-family:var(--mono);font-size:26px;font-weight:600;
+  color:var(--ink);letter-spacing:-.03em;line-height:1;padding-top:2px}
+.radar .trend:nth-child(n+4) .rank{color:var(--dim)}
+.tbody{flex:1;min-width:0}
+.head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.headline{font-size:18px;font-weight:700;line-height:1.34;letter-spacing:-.01em;margin:0;color:var(--ink)}
+.headline a:hover{color:var(--accent)}
+.reach{flex:0 0 auto;text-align:right;min-width:92px}
+.reach .rnum{font-family:var(--mono);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.reach .rlbl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-top:1px}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 16px}
+.chip{font-size:11px;font-weight:600;color:var(--ink-soft);background:var(--chip-bg);padding:3px 9px;border-radius:20px}
+.chip.cat{color:#fff;background:var(--accent)}
+.chip.src{font-family:var(--mono);font-weight:500}
+.chip.fyi{color:var(--heat-2);background:color-mix(in srgb,var(--heat-2) 14%,transparent)}
+.chip.t-direct{color:#12915a;background:color-mix(in srgb,#12b76a 14%,transparent)}
+.chip.t-meme{color:var(--accent);background:var(--accent-soft)}
+.chip.t-careful{color:var(--heat-2);background:color-mix(in srgb,var(--heat-2) 14%,transparent)}
+
+/* přepínací filtry */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.fbtn{font:inherit;font-size:13px;font-weight:600;color:var(--ink-soft);
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:6px 14px;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.fbtn:hover{border-color:var(--accent)}
+.fbtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.rwrap{scroll-margin-top:12px}
+.def{display:grid;grid-template-columns:92px 1fr;gap:6px 14px;font-size:13.5px}
+.def dt{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:700;padding-top:3px}
+.def dd{margin:0;color:var(--ink-soft);line-height:1.5}
+.def dd.studyfi{color:var(--ink)}
+.def .play{color:var(--accent)}
+.def b{color:var(--ink);font-weight:650}
+
+/* edtech konkurence */
+.comp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;margin-top:6px}
+.comp-row{display:flex;align-items:center;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line-soft)}
+.comp-row:last-child{border-bottom:0}
+.comp-logo{width:34px;height:34px;border-radius:8px;flex:0 0 auto;display:flex;align-items:center;
+  justify-content:center;color:#fff;font-weight:700;font-size:13px;font-family:var(--mono)}
+.comp-b{flex:1;min-width:0}
+.comp-b .cn{font-weight:650;font-size:14px}
+.comp-b .cd{font-size:12.5px;color:var(--ink-soft)}
+.comp-tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;flex:0 0 auto}
+.t-new{color:var(--heat-1);background:color-mix(in srgb,var(--heat-1) 13%,transparent)}
+.t-watch{color:var(--heat-3);background:color-mix(in srgb,var(--heat-3) 13%,transparent)}
+@media (max-width:560px){
+  .head-row{flex-direction:column-reverse;align-items:flex-start}
+  .reach{text-align:left}
+  .def{grid-template-columns:1fr;gap:2px}.def dt{padding-top:9px}
+}
+
+/* kalendář */
+.cal-grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.cal-card{
+  background:var(--card); border:1px solid var(--line);
+  border-left:3px solid var(--phase); border-radius:var(--radius); padding:18px 20px;
+  box-shadow:var(--shadow);
+}
+.cal-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px}
+.phase-pill{
+  font-size:11px; font-weight:700; color:#fff; background:var(--phase);
+  padding:3px 10px; border-radius:20px; letter-spacing:.02em;
+}
+.cal-when{font-size:13px; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+.cal-when strong{font-size:18px; color:var(--phase)}
+.cal-card h3{margin:0 0 5px; font-size:15px; font-weight:700}
+.market{font-size:11px; color:var(--dim); font-weight:600; letter-spacing:.05em}
+.cal-gist{margin:0; font-size:13px; color:var(--ink-soft)}
+.cal-note{margin:10px 0 0; font-size:12px; color:var(--dim); border-left:2px solid var(--line); padding-left:10px}
+.cal-ideas{margin:12px 0 0; padding-left:16px; font-size:13px; color:var(--ink-soft)}
+.cal-ideas li{margin:3px 0}
+
+/* zvuky */
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius);
+  background:var(--card); box-shadow:var(--shadow)}
+table{width:100%; border-collapse:collapse; font-size:13px; min-width:460px}
+thead th{
+  text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.06em;
+  color:var(--dim); font-weight:600; padding:13px 18px; border-bottom:1px solid var(--line);
+}
+td{padding:14px 18px; border-bottom:1px solid var(--line-soft)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--accent-soft)}
+.num{text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums}
+.s-name{display:flex; align-items:center; gap:12px}
+.s-tile{
+  flex:0 0 auto; width:30px; height:30px; border-radius:7px; color:#fff;
+  background:linear-gradient(135deg,#69C9D0,#EE1D52);
+  display:flex; align-items:center; justify-content:center;
+}
+.s-tile svg{width:15px; height:15px}
+.s-name a{font-weight:600}
+.s-author{color:var(--dim)}
+.badge{
+  font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--accent); background:var(--accent-soft); padding:1px 7px; border-radius:5px; margin-left:8px;
+}
+
+/* trendy */
+.trend{display:flex; gap:16px; padding:20px 0; border-bottom:1px solid var(--line-soft)}
+.trend:last-child{border-bottom:0}
+.thumb{
+  position:relative; flex:0 0 auto; width:52px; height:52px; border-radius:10px;
+  background:var(--tile); color:#fff; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.thumb svg{width:24px; height:24px}
+.glyph-mono{font-family:var(--mono); font-weight:700; font-size:16px; letter-spacing:-.02em}
+.thumb-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.rank-badge{
+  position:absolute; bottom:0; right:0; min-width:16px; height:16px; padding:0 3px;
+  background:rgba(0,0,0,.62); color:#fff; font-family:var(--mono); font-size:10px;
+  font-weight:600; display:flex; align-items:center; justify-content:center;
+  border-top-left-radius:6px; letter-spacing:-.02em;
+}
+.dim{color:var(--dim)}
+
+/* dnešní tah (TL;DR) */
+.tldr{
+  display:flex; gap:16px; align-items:flex-start; margin-top:28px;
+  background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent);
+  border-radius:var(--radius); padding:18px 22px; box-shadow:var(--shadow);
+}
+.tldr-label{
+  flex:0 0 auto; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+  color:var(--accent); padding-top:3px;
+}
+.tldr p{margin:0; font-size:15px; line-height:1.55; color:var(--ink)}
+.tld-tag{display:inline-block; font-size:11px; font-weight:700; color:#fff; background:var(--phase);
+  padding:2px 9px; border-radius:20px; margin-right:6px}
+
+/* brief — trend jako hotový úhel na post */
+.brief{display:flex; gap:16px; padding:22px 0; border-bottom:1px solid var(--line-soft)}
+.brief:last-child{border-bottom:0}
+.brief-body{min-width:0; flex:1}
+.brief-head{display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-bottom:10px}
+.angle{font-size:13px; font-weight:700; letter-spacing:.01em; color:var(--ink); text-transform:uppercase}
+.moment-hook{font-size:16px; font-weight:700; color:var(--ink); line-height:1.4; letter-spacing:-.01em}
+.moment-hook:hover{color:var(--accent)}
+.sig{font-size:11px; font-weight:600; color:var(--ink-soft); background:var(--chip-bg);
+  padding:2px 9px; border-radius:20px}
+.ideas{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px}
+.ideas li{font-size:13px; line-height:1.5; color:var(--ink-soft); padding-left:16px; position:relative}
+.ideas li::before{content:"›"; position:absolute; left:0; color:var(--accent); font-weight:700}
+.ideas strong{color:var(--ink); font-weight:650}
+.src-line{display:inline-block; margin-top:12px; font-size:12px; color:var(--dim); text-decoration:none}
+.src-line:hover{color:var(--accent)}
+.src-from{color:var(--dim)}
+.src-tag{font-family:var(--mono); font-size:11px; background:var(--chip-bg); padding:2px 7px;
+  border-radius:5px; color:var(--ink-soft)}
+
+/* Co natočit — konkrétní posty (Claude) */
+.posts{display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.post{background:var(--card); border:1px solid var(--line); border-top:3px solid var(--cat);
+  border-radius:var(--radius); padding:20px 22px; display:flex; flex-direction:column; gap:11px;
+  box-shadow:var(--shadow)}
+.post-head{display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.post-cat{font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+  color:#fff; background:var(--cat); padding:3px 9px; border-radius:20px}
+.post-title{font-size:14px; font-weight:700; color:var(--ink)}
+.post-hook{margin:0; font-size:16px; font-weight:650; line-height:1.4; color:var(--ink); letter-spacing:-.01em}
+.post-shots{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:5px;
+  font-size:13px; line-height:1.5; color:var(--ink-soft)}
+.post-shots li{padding-left:3px}
+.post-cap{margin:0; font-size:13px; color:var(--ink-soft); line-height:1.5}
+.post-tags{display:flex; flex-wrap:wrap; gap:6px}
+.ptag{font-size:11px; color:var(--accent); background:var(--accent-soft); padding:2px 8px;
+  border-radius:20px; font-weight:500}
+.post-foot{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--dim);
+  border-top:1px solid var(--line-soft); padding-top:12px; margin-top:2px}
+.p-sound{color:var(--ink-soft); font-weight:600}
+
+/* sledované účty (watch) */
+.watch-grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.w-acc{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px 22px; box-shadow:var(--shadow)}
+.w-handle{display:inline-block; font-weight:700; font-size:14px; margin-bottom:14px}
+.w-posts{display:flex; flex-direction:column; gap:14px}
+.w-post{display:flex; gap:12px; align-items:center; color:inherit; text-decoration:none}
+.w-post:hover .w-cap{color:var(--accent)}
+.w-thumb{width:44px; height:44px; border-radius:9px}
+.w-thumb .glyph-mono{font-size:13px}
+.w-body{min-width:0; flex:1; display:flex; flex-direction:column; gap:4px}
+.w-cap{font-size:13px; line-height:1.4; color:var(--ink);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.w-meta{font-size:11px; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+
+footer{max-width:800px; margin:40px auto 0; padding:24px; border-top:1px solid var(--line);
+  font-size:12px; color:var(--dim)}
+footer p{margin:0}
+@media (max-width:520px){
+  .cal-grid, .posts, .watch-grid{grid-template-columns:1fr}
+  main{padding:0 18px 40px}
+  .top{padding:26px 18px 20px}
+  section{margin-top:44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+    <header class="top">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+        <div>
+          <div class="kicker">StudyFi · Trend Radar</div>
+          <h1>Co teď letí na sítích</h1>
+        </div>
+      </div>
+      <div class="head-meta">
+        <span class="date">2026-12-17</span>
+        <span><strong>0</strong> celosvětových · <strong>5</strong> trhů</span>
+      </div>
+    </header>
+    <main>
+      <div class="slabel"><h2>Makrotrendy</h2><span class="count">co se dá chytit a předělat</span></div><p class="sdesc">Co se teď šíří po sítích — vybrané hijackovatelné momenty. U každého <b>StudyFi úhel</b> = jak to remaknout (u citlivých aspoň meme/parodie). Přepínej filtry.</p><div class="filters"><button class="fbtn active" data-f="all">Vše</button><button class="fbtn" data-f="world">🌍 Svět</button><button class="fbtn" data-f="cz">🇨🇿 CZ</button><button class="fbtn" data-f="sk">🇸🇰 SK</button><button class="fbtn" data-f="de">🇩🇪 DE / DACH</button><button class="fbtn" data-f="pl">🇵🇱 PL</button><button class="fbtn" data-f="latam">🌎 LATAM</button></div><div class="rwrap" data-region="world"><div class="rgroup"><span class="rflag">🌍 Celosvětové</span><span class="count">virální momenty</span></div><p class="quiet">Dnes žádný dostatečně silný celosvětový makrotrend.</p></div><div class="rwrap" data-region="cz"><div class="rgroup"><span class="rflag">🇨🇿 CZ</span><span class="count">z médií</span></div><div class="radar"><article class="trend">
+          <div class="rank">1</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://denikn.cz/2292644/turek-se-postavil-babisove-planu-zakazat-kratom-budu-ho-muset-ochutnat-prohlasil/" target="_blank" rel="noopener">Turek a kratom</a></p>
+              <div class="reach">
+                <div class="rnum">55</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:55%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">politika/meme</span><span class="chip t-meme">meme</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Turek nesouhlasí s Babišovým zákazem kratomu a prohlásil, že ho bude muset sám ochutnat.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Krátké video formát &#x27;politici vs. realita&#x27;: střih Turkova výroku a pod něj titulek &#x27;Když slibuješ, že se do zkoušky učit nebudeš, ale stejně to zkusíš&#x27;. Parodie na typické studentské výmluvy před testem.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">2</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.seznamzpravy.cz/clanek/porady-co-rika-veda-co-se-deje-v-mozku-pri-migrene-vedci-nasli-prekvapivou-souvislost-s-orgasmem-323089" target="_blank" rel="noopener">Mozek a migréna vs. orgasmus</a></p>
+              <div class="reach">
+                <div class="rnum">40</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:40%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">věda</span><span class="chip t-direct">carousel</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Vědci objevili překvapivou souvislost mezi tím, co se děje v mozku při migréně, a orgasmem.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Carousel &#x27;Věděl jsi, že...&#x27; s rychlými vědeckými fakty o mozku, co se hodí studentům biologie/psychologie. Hook: &#x27;Tvůj mozek dělá věci, o kterých nemáš tušení - a tohle je jedna z nejšílenějších.&#x27;</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">3</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://denikn.cz/2291571/virtualni-umelci-prebiraji-kontrolu-ve-vasich-sluchatkach-kterou-ai-zpevacku-poslouchate-vy/" target="_blank" rel="noopener">AI zpěvačky v hitparádách</a></p>
+              <div class="reach">
+                <div class="rnum">65</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:65%;background:var(--heat-1)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">trend/tech</span><span class="chip t-meme">reakce/stitch</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Virtuální AI umělci a zpěvačky získávají čím dál větší poslechovost a kontrolu nad playlisty mladých.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Reakční video &#x27;Poslouchám AI zpěvačku a nevěděl jsem o tom&#x27; s ukázkou skladby a diskuzí, jestli AI v hudbě = budoucnost nebo hype. Propojit s tím, jak AI může pomoct i při učení, ne jen v zábavě.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">4</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.seznamzpravy.cz/clanek/sport-na-hrane-nemozneho-etiopanka-dobehla-maraton-bez-achilovky-323001" target="_blank" rel="noopener">Maraton s přetrženou achilovkou</a></p>
+              <div class="reach">
+                <div class="rnum">35</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:35%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">sport/motivace</span><span class="chip t-direct">before/after</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Běžkyně doběhla maraton i přes přetrženou achilovku, označují to za příběh vůle roku.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Motivační reel &#x27;Když ona doběhla maraton s přetrženou achilovkou, ty zvládneš dodělat ten referát&#x27;. Before/after formát: bolest vs. výsledek, paralela na studentskou vytrvalost u zkoušek.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">5</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.seznamzpravy.cz/clanek/audio-podcast-ve-vate-nove-penzijko-2027-statni-prispevek-poplatky-323116" target="_blank" rel="noopener">Nové penzijko - jak z něj vytěžit</a></p>
+              <div class="reach">
+                <div class="rnum">30</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:30%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">finance/škola</span><span class="chip t-direct">přímo chytit</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Článek radí, kolik posílat do nového penzijního spoření a kdo dostane státní příspěvek navíc.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Edukativní krátké video &#x27;Finanční gramotnost, co ti škola nedala&#x27; - rychlé vysvětlení, proč i brigádníci/studenti by měli o penzijku přemýšlet už teď. Hook: &#x27;V 19 na důchod nemyslíš, a přesně proto na něm vyděláš nejvíc.&#x27;</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">6</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.novinky.cz/clanek/lifestyle-nemusite-cekat-reknete-si-o-pomoc-vcas-nabada-zakladatel-nove-linky-okamzite-psychicke-podpory-40613189" target="_blank" rel="noopener">Linka psychické podpory pro mladé</a></p>
+              <div class="reach">
+                <div class="rnum">25</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:25%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">duševní zdraví</span><span class="chip t-careful">opatrně</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Zakladatel nové Linky okamžité psychické podpory vyzývá lidi, ať si o pomoc řeknou včas.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Citlivé video o tom, že i přetížení ze školy a zkouškového je ok řešit s někým - zmínit linku jako zdroj. Propojit s StudyFi jako nástrojem, co pomáhá snížit chaos a stres, ne jako náhradu pomoci, ale jako prevenci.</dd>
+            </dl>
+          </div>
+        </article></div></div><div class="rwrap" data-region="sk"><div class="rgroup"><span class="rflag">🇸🇰 SK</span><span class="count">z médií</span></div><div class="radar"><article class="trend">
+          <div class="rank">1</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.aktuality.sk/clanok/fFCvqpP/medialne-znama-huliakova-uradnicka-pouzila-ministersku-kartu-musela-vratit-49-eurove-sprepitne/" target="_blank" rel="noopener">Úřednice vracela sprepitné z karty</a></p>
+              <div class="reach">
+                <div class="rnum">55</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:55%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">politika/trapas</span><span class="chip t-meme">meme</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Úřednice ministra Huliaka musela vrátit 49 eur spropitného zaplaceného ze služební karty.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Krátký skit: &#x27;Placení kartou rodičů vs. placení vlastní kartou&#x27; — StudyFi postava zaplatí kávu kamarádovi ze &#x27;společného účtu na projekt&#x27; a pak to musí trapně vysvětlovat, přesně jako úřednice. Caption: &#x27;Všichni jsme někdy použili cizí peníze na něco, co jsme pak museli vrátit 😅&#x27;</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">2</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline">Japonci staví nejlepší sushi v Evropě v BA</p>
+              <div class="reach">
+                <div class="rnum">45</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:45%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">lifestyle/jídlo</span><span class="chip t-direct">carousel</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Japonská rodina se zamilovala do Bratislavy a chce tam vybudovat nejlepší sushi restauraci v Evropě.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Carousel/reel &#x27;Cizinci, co se zamilovali do Slovenska&#x27; — rozhovor/sestřih s jejich příběhem a shot z kuchyně. Hook: &#x27;Přistěhovali se a rozhodli se, že udělají nejlepší sushi v Evropě — v Bratislavě?!&#x27; + tip na studentskou slevu v podobných podnicích.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">3</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline">Fujara jako hit roku</p>
+              <div class="reach">
+                <div class="rnum">30</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:30%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">kultura/hudba</span><span class="chip t-meme">duet</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Michaela Antalová hraje na tradičně mužský nástroj fujaru a vydala jeden z nejsilnějších alb roku.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Duet/reakce video: StudyFi reaguje na klip s fujarou a dělá paralelu &#x27;tradičně bylo – dnes to dělá úplně jinak&#x27; — motivace k tomu zkoušet věci mimo stereotypy, i ve studiu (např. holky v IT, kluci v péči). Hook: &#x27;Tohle hrály vždycky jen chlapi. Ona to změnila.&#x27;</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">4</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.aktuality.sk/clanok/t6y1OQ7/automobil-ako-zdroj-energie-icaur-v27-meni-moznosti-cestovania/" target="_blank" rel="noopener">Auto jako powerbanka</a></p>
+              <div class="reach">
+                <div class="rnum">25</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:25%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">tech</span><span class="chip t-meme">reakce/stitch</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Nový model iCAUR V27 umí fungovat i jako zdroj energie, mění pohled na cestování.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Krátké tech-reakce video: &#x27;Auto, co ti nabije mobil i notebook na cestách&#x27; — StudyFi to spojí s studentským scénářem &#x27;když ti dojde baterka na výletě/škole v přírodě&#x27;. Hook: &#x27;Tohle auto je vlastně obří powerbanka na kolečkách.&#x27;</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">5</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.aktuality.sk/clanok/s2KS37P/zivy-had-skysnuty-fastfood-a-250-tisic-balikov-denne-ako-vyzera-predvianocny-zhon-u-slovenskych-prepravcov/" target="_blank" rel="noopener">Den s kurýry: had i zkyslý oběd</a></p>
+              <div class="reach">
+                <div class="rnum">35</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:35%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">lifestyle/zajímavost</span><span class="chip t-meme">skeč</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Reportéři strávili den s kurýry Packety a SPS, kteří třídí 10 tisíc balíků za hodinu a řeší kuriozity jako hada v zásilce.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Skit &#x27;Den v životě&#x27; parodie na reportáž — StudyFi natočí mini-skeč &#x27;Den v životě studenta co třídí poznámky&#x27; s podobným humorem (overload, kuriózní &#x27;nálezy&#x27; v tašce). Hook: &#x27;Oni třídí balíky, my třídíme chaos v sešitech - stejná energie.&#x27;</dd>
+            </dl>
+          </div>
+        </article></div></div><div class="rwrap" data-region="de"><div class="rgroup"><span class="rflag">🇩🇪 DE / DACH</span><span class="count">z médií</span></div><div class="radar"><article class="trend">
+          <div class="rank">1</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.spiegel.de/wirtschaft/unternehmen/miami-beach-teslas-robotaxi-verirrt-sich-an-fussgaenger-promenade-a-a265db2c-168b-41bb-bf2c-b21e4984954b#ref=rss" target="_blank" rel="noopener">Tesla Robotaxi se ztratilo na promenádě</a></p>
+              <div class="reach">
+                <div class="rnum">70</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:70%;background:var(--heat-1)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">tech/virál</span><span class="chip t-meme">meme</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Teslovo robotaxi v Miami Beach sjelo z trasy a skončilo mezi chodci na promenádě.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Meme video: text &#x27;Tesla AI: ztracené na promenádě&#x27; vs &#x27;StudyFi AI: najde ti termín zkoušky dřív než ty sám&#x27;. Krátký skeč s dramatickou hudbou, kde robotaxi bloudí a pak střih na telefon se StudyFi appkou, co přesně ukáže, co se máš učit.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">2</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.spiegel.de/sport/fussball/womens-champions-league-fc-bayern-muenchen-entzaubert-fc-barcelona-4-2-a-7aef7a5e-be80-46b8-b8b8-ac23468e8e68#ref=rss" target="_blank" rel="noopener">Bayernky deklasovaly Barcelonu</a></p>
+              <div class="reach">
+                <div class="rnum">55</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:55%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">sport</span><span class="chip t-meme">reakce/stitch</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Fotbalistky Bayernu Mnichov porazily Barcelonu 4:2 v Lize mistryň žen.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Reakce/recap video s nejlepšími góly a caption &#x27;když máš plán a soupeř se netrefí&#x27;. Propojit s hookem &#x27;stejně jako tenhle tým vyhrál díky taktice, ty vyhraješ zkoušky díky studijnímu plánu ve StudyFi&#x27;.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">3</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.spiegel.de/kultur/bertelsmann-chef-thomas-rabe-in-der-zeit-haette-ich-fast-meine-stimme-verloren-a-a863b8c2-6e5f-40a2-9c53-093f2a06713b#ref=rss" target="_blank" rel="noopener">Šéf Bertelsmannu skoro ztratil hlas</a></p>
+              <div class="reach">
+                <div class="rnum">25</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:25%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">celebrity/byznys</span><span class="chip t-meme">parodie</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Šéf vydavatelského domu Bertelsmann Thomas Rabe přiznal, že v jednom náročném období kvůli stresu skoro přišel o hlas.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Parodický skeč: student imituje přehnaně dramatický výrok šéfa firmy, ale místo &#x27;ztratil jsem hlas&#x27; říká &#x27;skoro jsem ztratil hlas při prezentaci semestrálky&#x27;. Pointa: &#x27;StudyFi ti pomůže připravit prezentaci tak, abys nemusel panikařit do mikrofonu&#x27;.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">4</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.tagesschau.de/video/video-1702408.html" target="_blank" rel="noopener">Sasko-Anhaltsko možná zruší televizní poplatky</a></p>
+              <div class="reach">
+                <div class="rnum">35</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:35%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">politika/peníze</span><span class="chip t-meme">meme</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Zemský sněm Saska-Anhaltska prosazuje zrušení smluv o veřejnoprávních médiích, což by mohlo znamenat konec povinných TV poplatků v regionu.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Meme skit: &#x27;Když ti stát sníží poplatky, ale škola ti přidá tři zápočty&#x27; – rozdělená obrazovka, na jedné straně radost z ušetřených peněz, na druhé stres ze školy. Pointa: &#x27;aspoň StudyFi ti ten stres zlevní na pár kliknutí denně&#x27;.</dd>
+            </dl>
+          </div>
+        </article></div></div><div class="rwrap" data-region="pl"><div class="rgroup"><span class="rflag">🇵🇱 PL</span><span class="count">z médií</span></div><div class="radar"><article class="trend">
+          <div class="rank">1</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://wiadomosci.gazeta.pl/polska/7,198073,33182627,awantura-o-krzyz-za-3-49-zl-dotarlismy-do-ustalen-prokuratury.html?utm_source=RSS&amp;utm_medium=RSS&amp;utm_campaign=10199882" target="_blank" rel="noopener">Kauza kříž za 3,49 zł</a></p>
+              <div class="reach">
+                <div class="rnum">30</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:30%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">absurdní byrokracie</span><span class="chip t-meme">meme</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Prokuratura řeší spor kolem levného plastového kříže pověšeného ve škole.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Skit formát: &#x27;když se řeší drobnost jak vražda&#x27;. Scénka - učitel svolává vyšetřovací komisi kvůli nepodepsané omluvence, přehnaně vážná hudba a titulky jak z detektivky.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">2</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://wydarzenia.interia.pl/kraj/news-szarpanina-w-sejmie-reaguje-marszalek-beda-wyciagniete-konse,nId,23589383" target="_blank" rel="noopener">Potyčka v polském parlamentu</a></p>
+              <div class="reach">
+                <div class="rnum">45</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:45%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">politický trapas</span><span class="chip t-meme">meme</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>V polském parlamentu došlo k fyzické potyčce poslanců a předseda slibuje vyvození důsledků.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Split-screen skit: poslanci se perou o zákon vs. já a spolubydlící se peřeme o poslední místo u zásuvky v knihovně. Caption: &#x27;konflikty, co fakt řešíme&#x27;.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">3</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://wydarzenia.interia.pl/zagranica/news-trump-zwrocil-sie-do-putina-i-zelenskiego-opublikowal-zdjeci,nId,23589327" target="_blank" rel="noopener">Trump zveřejnil společné fotky s Putinem a Zelenským</a></p>
+              <div class="reach">
+                <div class="rnum">50</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:50%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">politický meme</span><span class="chip t-meme">duet</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Trump oslovil současně Putina i Zelenského a zveřejnil k tomu fotografie.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Duet formát: &#x27;když píšeš stejnou zprávu dvěma lidem ve skupinovém projektu, co se nesnáší&#x27;. Naklonovat se na obě strany obrazovky s identickým textem a jinou reakcí.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">4</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://wydarzenia.interia.pl/zagranica/news-skradziony-rower-polaka-trafil-do-wloch-pomogl-jeden-drobiaz,nId,23589291" target="_blank" rel="noopener">Ukradené kolo doputovalo až do Itálie</a></p>
+              <div class="reach">
+                <div class="rnum">35</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:35%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">kuriozita</span><span class="chip t-direct">carousel</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Polákovi ukradené kolo se našlo v Itálii díky jedné maličkosti.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Carousel &#x27;jak už nikdy nic neztratit&#x27;: tip na sledovací čip do batohu/notebooku/kola, propojit s hláškou &#x27;takhle najdeš i své poznámky ve StudyFi, co sis myslel, že zmizely&#x27;.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">5</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://wydarzenia.interia.pl/zagranica/news-google-zaplaci-miliard-dolarow-kary-beda-tez-zmiany-w-wyszuk,nId,23589311" target="_blank" rel="noopener">Google dostal pokutu miliardu dolarů</a></p>
+              <div class="reach">
+                <div class="rnum">55</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:55%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">tech</span><span class="chip t-direct">přímo chytit</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Google zaplatí miliardovou pokutu a chystá kvůli tomu změny ve vyhledávači.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Direct video: &#x27;i Google dostane mínusku, když to zfušuje – přesně jako ty za špatně okopírovaný úkol&#x27;. Hook navazuje na rozdíl mezi &#x27;vygooglit odpověď&#x27; a &#x27;pochopit látku s StudyFi&#x27;.</dd>
+            </dl>
+          </div>
+        </article></div></div><div class="rwrap" data-region="latam"><div class="rgroup"><span class="rflag">🌎 LATAM</span><span class="count">z médií</span></div><div class="radar"><article class="trend">
+          <div class="rank">1</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.clarin.com/estados-unidos/con-zapatos-inspirados-en-red-wings-booker-anota-40-puntos-y-suns-vencen-a-pistons_0_gkm2wyTjGh.html" target="_blank" rel="noopener">Boty inspirované Red Wings</a></p>
+              <div class="reach">
+                <div class="rnum">35</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:35%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">Sport/Lifestyle</span><span class="chip t-meme">parodie</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Booker dal 40 bodů v teniskách inspirovaných značkou Red Wings a Suns vyhráli nad Pistons.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Parodie reel: &#x27;Outfit, co ti dá 40 bodů... ale bohužel jen v basketu, ne na zkoušce.&#x27; Ukaž studijní &#x27;outfit&#x27; (sluchátka, planner, StudyFi appka) jako tvoji verzi hráčských bot – styl, co tě nastartuje k výkonu.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">2</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.jornada.com.mx/2026/12/16/ciencias/a06n2cie?partner=rss" target="_blank" rel="noopener">Čínští vědci pěstují mini-mozky pro AI</a></p>
+              <div class="reach">
+                <div class="rnum">55</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:55%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">Věda/Tech</span><span class="chip t-meme">reakce/stitch</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Vědci v Číně vyvíjejí biologické &#x27;mini-mozky&#x27; určené pro využití v AI systémech.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Krátký explainer reel s hook &#x27;AI teď má biologický mozek?!&#x27; – rozeber vědecky, co to znamená, a plynule přejdi na to, jak (umělá, ne biologická) inteligence ve StudyFi pomáhá tvému vlastnímu mozku učit se rychleji.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">3</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.clarin.com/fama/masterchef-celebrity-eliminado-miercoles-16-diciembre_0_mg6RMzjIpp.html" target="_blank" rel="noopener">MasterChef Celebrity: kdo vypadl</a></p>
+              <div class="reach">
+                <div class="rnum">30</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:30%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">Pop kultura/Celebrity</span><span class="chip t-meme">duet</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Ve středeční epizodě show vypadl další ze soutěžících celebrit.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Duet/reakce video: ukaž klip vyřazení a střihni na svůj výraz po zkoušce, na kterou ses neučil – caption &#x27;Když tě vyřadí z MasterChefu = když tě vyhodí od tabule.&#x27; Spoj to s CTA na rychlé opakování před testem.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">4</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.bbc.com/mundo/articles/cmrlgywpr3rxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Recenze Avengens: Doomsday</a></p>
+              <div class="reach">
+                <div class="rnum">45</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:45%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">Film/Pop kultura</span><span class="chip t-meme">reakce/stitch</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>BBC recenze popisuje nový Avengers film jako &#x27;líný&#x27;, ale dává fanouškům přesně to, co chtějí.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Reakční video na trailer/recenzi: &#x27;Líný film, co funguje = líný student, co cramuje noc před testem a stejně to dá.&#x27; Použij jako vtipný setup, pak ukaž, jak StudyFi dělá crunch mode efektivnější.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">5</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.jornada.com.mx/2026/12/16/deportes/a12n3dep?partner=rss" target="_blank" rel="noopener">Comeback po 8 letech pauzy</a></p>
+              <div class="reach">
+                <div class="rnum">25</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:25%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">Sport</span><span class="chip t-direct">before/after</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Sportovkyně Lupita González se po osmi letech pozastavení vrací do soutěží.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Carousel &#x27;před/po&#x27;: první slide prázdná knihovna a prokrastinace, druhý tvůj comeback k učení po dlouhé pauze. Caption &#x27;Nikdy není pozdě se vrátit do hry – ani do učení.&#x27;</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">6</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.clarin.com/estados-unidos/samsung-eleva-a-133-000-millones-de-dolares-su-inversion-en-semiconductores-en-ee-uu_0_tVffzey3PQ.html" target="_blank" rel="noopener">Samsung sype miliardy do čipů</a></p>
+              <div class="reach">
+                <div class="rnum">35</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:35%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">Tech</span><span class="chip t-direct">carousel</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Samsung navyšuje investice do výroby polovodičů v USA na 133 miliard dolarů.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Krátký edukativní carousel &#x27;Co jsou vlastně čipy a proč do nich firmy sypou miliardy?&#x27; – jednoduše a vizuálně pro STEM/IT studenty, konec s hookem &#x27;tohle je accessible i v tvém učení – StudyFi ti to vysvětlí za 60 vteřin.&#x27;</dd>
+            </dl>
+          </div>
+        </article></div></div><script>(function(){var b=document.querySelectorAll(".fbtn");var g=document.querySelectorAll(".rwrap");b.forEach(function(x){x.addEventListener("click",function(){b.forEach(function(y){y.classList.remove("active")});x.classList.add("active");var f=x.dataset.f;g.forEach(function(w){w.style.display=(f==="all"||w.dataset.region===f)?"":"none"})})})})();</script>
+      <section><h2>🎯 Co natočit — konkrétní posty</h2><p class="sub">Napsáno Claudem na míru dnešním trendům a zvukům. Vezmi a natoč — hook, záběry, caption, zvuk.</p><div class="posts"><article class="post" style="--cat:#e8564a">
+          <div class="post-head">
+            <span class="post-cat">Kalendář</span>
+            <span class="post-title">24 dní je fakt dost</span>
+          </div>
+          <p class="post-hook">🎬 Zkouškové za 24 dní? Pohoda, máme čas</p>
+          <ol class="post-shots"><li>Ty sedíš v posteli s telefonem, klidný výraz, žádná panika</li><li>Screen nahrávka — otevíráš StudyFi a appka ti během pár sekund rozloží látku do denních bloků</li><li>Zoom na kalendář v appce, kde vidíš rozpočítané dny do zkoušky s volným víkendem</li></ol>
+          <p class="post-cap">✍️ Zatím je čas na plán, ne na záchranu — tohle je ten rozdíl mezi klidným a šíleným prosincem.</p>
+          <div class="post-tags"><span class="ptag">#zkouskove</span><span class="ptag">#vysokaskola</span><span class="ptag">#studyfi</span><span class="ptag">#planovani</span><span class="ptag">#studytok</span></div>
+          <div class="post-foot"><span class="p-sound">🎵 original sound</span><span class="p-why">💡 Klidný tón v přípravné fázi buduje důvěru dřív, než přijde panika — lidi sdílí pocit kontroly.</span></div>
+        </article><article class="post" style="--cat:#e8564a">
+          <div class="post-head">
+            <span class="post-cat">Kalendář</span>
+            <span class="post-title">Já vs. moje minulé já</span>
+          </div>
+          <p class="post-hook">🎬 Minulý rok jsem začal/a 3 dny před zkouškou</p>
+          <ol class="post-shots"><li>Split screen: vlevo loňský chaos (papíry všude, 3 hodiny ráno), vpravo letos s appkou a klidným stolem</li><li>Ukázka, jak si v StudyFi nastavíš první blok učení už teď, 24 dní dopředu</li><li>Ty zavíráš notebook v klidu, jdeš si lehnout v rozumný čas</li></ol>
+          <p class="post-cap">✍️ Nejlepší pocit zkouškového je mít plán dřív, než ho vůbec potřebuješ.</p>
+          <div class="post-tags"><span class="ptag">#studyfi</span><span class="ptag">#zkouskove</span><span class="ptag">#vysokaskola</span><span class="ptag">#studentlife</span><span class="ptag">#beforeafter</span></div>
+          <div class="post-foot"><span class="p-sound">🎵 som original</span><span class="p-why">💡 Formát before/after s osobní historkou je vysoce sdílený a nenásilně prodává produkt jako prevenci, ne lék.</span></div>
+        </article><article class="post" style="--cat:#6d5efc">
+          <div class="post-head">
+            <span class="post-cat">Studijní</span>
+            <span class="post-title">Já acc nemůžu dál</span>
+          </div>
+          <p class="post-hook">🎬 Já už fakt nemůžu dál s tím učením</p>
+          <ol class="post-shots"><li>Ty ležíš na stole mezi skripty, totálně vyhořelý výraz do kamery</li><li>Text na obrazovce: &#x27;než to vzdáš, zkus tohle&#x27; — ukázka, jak StudyFi rozseká velkou kapitolu na 10minutové kousky</li><li>Ty se najednou usměješ, protože vidíš, že ti zbývá jen jeden malý blok na dnešek</li></ol>
+          <p class="post-cap">✍️ Není to o tom učit se víc, je to o tom učit se po kouskách, co dávají smysl.</p>
+          <div class="post-tags"><span class="ptag">#studytok</span><span class="ptag">#burnout</span><span class="ptag">#zkouskove</span><span class="ptag">#studyfi</span><span class="ptag">#foryou</span></div>
+          <div class="post-foot"><span class="p-sound">🎵 original sound</span><span class="p-why">💡 Přímo kopíruje bolest z trendu &#x27;I acc cannot do ts anymore&#x27; se soucitem, ne výsměchem, a hned nabízí úlevu.</span></div>
+        </article><article class="post" style="--cat:#6d5efc">
+          <div class="post-head">
+            <span class="post-cat">Studijní</span>
+            <span class="post-title">Tajemství straight A studenta</span>
+          </div>
+          <p class="post-hook">🎬 Ptáte se mě, jak mám samé jedničky</p>
+          <ol class="post-shots"><li>Ty mluvíš do kamery, klidně, jako kámoš co prozrazuje trik</li><li>Screen nahrávka — zadáš appce nepochopenou látku a ona ti to vysvětlí jinak, ne že ti to napíše za tebe</li><li>Ty si zapisuješ vlastníma rukama shrnutí, které ti appka pomohla pochopit</li></ol>
+          <p class="post-cap">✍️ Není to kouzlo, je to jen to, že finally rozumím tomu, co se učím, místo abych to jen opisoval/a.</p>
+          <div class="post-tags"><span class="ptag">#studytips</span><span class="ptag">#studyfi</span><span class="ptag">#strojtikacky</span><span class="ptag">#vysokaskola</span><span class="ptag">#studytok</span></div>
+          <div class="post-foot"><span class="p-sound">🎵 som original</span><span class="p-why">💡 Reaguje na trend &#x27;straight A student&#x27; a staví AI jako nástroj na pochopení, ne na podvádění — buduje důvěru.</span></div>
+        </article><article class="post" style="--cat:#6d5efc">
+          <div class="post-head">
+            <span class="post-cat">Studijní</span>
+            <span class="post-title">Aesthetic učení s appkou</span>
+          </div>
+          <p class="post-hook">🎬 POV: konečně máš systém na učení</p>
+          <ol class="post-shots"><li>Detailní záběr na stůl — čaj, sluchátka, telefon s otevřenou appkou vedle sešitu</li><li>ASMR zvuk klikání na appce, jak si přidáváš úkoly do dnešního plánu</li><li>Ty si odškrtáváš splněné bloky, spokojený výraz, world sinks away</li></ol>
+          <p class="post-cap">✍️ Nejlepší pocit je když víš přesně, co dnes máš udělat a nic víc.</p>
+          <div class="post-tags"><span class="ptag">#studyasmr</span><span class="ptag">#studyfi</span><span class="ptag">#studytok</span><span class="ptag">#aesthetic</span><span class="ptag">#productivity</span></div>
+          <div class="post-foot"><span class="p-sound">🎵 original sound</span><span class="p-why">💡 Navazuje na ASMR study trend, který má vysokou watch-time a appka se přirozeně stává součástí rituálu.</span></div>
+        </article><article class="post" style="--cat:#6d5efc">
+          <div class="post-head">
+            <span class="post-cat">Studijní</span>
+            <span class="post-title">Corndogcat energie o zkouškovém</span>
+          </div>
+          <p class="post-hook">🎬 Moje energie 3 dny před zkouškou</p>
+          <ol class="post-shots"><li>Ty děláš meme pohyby/výrazy jako corndogcat trend, totálně chaoticky</li><li>Najednou freeze, text: &#x27;anebo si prostě otevři StudyFi&#x27;</li><li>Rychlý cut — appka ti ukazuje přesně, co se dneska stihneš naučit, klid nastupuje</li></ol>
+          <p class="post-cap">✍️ Brainrot je real, ale aspoň ať je brainrot s plánem.</p>
+          <div class="post-tags"><span class="ptag">#brainrot</span><span class="ptag">#zkouskove</span><span class="ptag">#studyfi</span><span class="ptag">#fyp</span><span class="ptag">#studytok</span></div>
+          <div class="post-foot"><span class="p-sound">🎵 som original</span><span class="p-why">💡 Využívá virální brainrot formát se soucitem k vyčerpání studentů místo zesměšnění, což zvyšuje sdílení.</span></div>
+        </article><article class="post" style="--cat:#6d5efc">
+          <div class="post-head">
+            <span class="post-cat">Studijní</span>
+            <span class="post-title">Gooood luck energie</span>
+          </div>
+          <p class="post-hook">🎬 Gooood luck guys, zvládneme to 🍀</p>
+          <ol class="post-shots"><li>Ty posíláš do kamery palec nahoru/srdíčko jako support pro ostatní studenty</li><li>Rychlý montage lidí s appkou — různé předměty, různé místa, stejná appka</li><li>Text na konci: &#x27;tag kámoše, co to taky potřebuje slyšet&#x27;</li></ol>
+          <p class="post-cap">✍️ Všichni jsme v tom spolu, tak si držme palce a plán zároveň.</p>
+          <div class="post-tags"><span class="ptag">#studytok</span><span class="ptag">#exams</span><span class="ptag">#motivation</span><span class="ptag">#goodluck</span><span class="ptag">#studyfi</span></div>
+          <div class="post-foot"><span class="p-sound">🎵 original sound</span><span class="p-why">💡 Kopíruje pozitivní, komunitní energii trendu &#x27;Gooood luck guys&#x27; a přidává tag-a-friend mechaniku pro organický reach.</span></div>
+        </article></div></section>
+      
+      <section><h2>🎵 Trending zvuky</h2>
+      <p class="sub">Zvuk je na TikToku větší páka než hook. Berte shora — <code>original</code> roste i umírá rychleji.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Zvuk</th><th class="num">Videí</th><th class="num">⌀ zhlédnutí</th><th>Autor</th></tr></thead>
+        <tbody><tr>
+          <td class="s-name">
+            <span class="s-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5V6.2l9-1.8v9.4"/><circle cx="6.6" cy="17.5" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></span>
+            <a href="https://www.tiktok.com/@newams_/video/7008491151372176645" target="_blank" rel="noopener">original sound</a><span class="badge">original</span></td>
+          <td class="num">24</td>
+          <td class="num">1 210 966</td>
+          <td class="s-author">Olivia Reeves| CRNA| The</td>
+        </tr><tr>
+          <td class="s-name">
+            <span class="s-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5V6.2l9-1.8v9.4"/><circle cx="6.6" cy="17.5" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></span>
+            <a href="https://www.tiktok.com/@artofsmartedu/video/6979808729348852994" target="_blank" rel="noopener">som original</a><span class="badge">original</span></td>
+          <td class="num">2</td>
+          <td class="num">2 230 200</td>
+          <td class="s-author">Alan Vivian Cabeleireiro</td>
+        </tr></tbody>
+      </table></div></section>
+      <section class="cal"><h2>⏰ Kalendář — tohle víte dopředu</h2><p class="sub">Newsjacking je loterie. Maturitu a zkouškové znáte předem.</p><div class="cal-grid">
+        <article class="cal-card" style="--phase:#8a8a99">
+          <div class="cal-top">
+            <span class="phase-pill">• 🌱 PŘÍPRAVA</span>
+            <span class="cal-when">za <strong>24</strong> dní</span>
+          </div>
+          <h3>Zimní zkouškové (VŠ) <span class="market">CZ</span></h3>
+          <p class="cal-gist">Ještě je čas — prodávejte plán, ne záchranu.</p>
+          <p class="cal-note">Leden–únor. Druhá největší vlna roku.</p>
+          <ul class="cal-ideas"><li>Hodnotový obsah: jak si rozvrhnout učení, aby ses nezbláznil</li><li>&#x27;Začni teď a poděkuješ si&#x27; — klid, systém, žádná panika</li><li>Nízká urgence, vysoká důvěra. Tady se buduje publikum, neprodává.</li></ul>
+        </article></div></section>
+      <section><h2>👀 Sledované účty</h2><p class="sub">Konkurenti a tvůrci na Instagramu — co postují a co jim funguje. Ne trend, ale rešerše scény. Řídká kadence kvůli rozpočtu.</p><div class="watch-grid"><div class="w-acc">
+          <a class="w-handle" href="https://www.instagram.com/ursocialsister/" target="_blank" rel="noopener">@ursocialsister</a>
+          <div class="w-posts"><a class="w-post" href="https://www.instagram.com/p/Dgp3O8kGKzw/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/946553835_18017624786989492_392014214654759936_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=108&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA0NzAwNzk0Nzk0ODM3NzA1MA%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&amp;_nc_ohc=WvCKw1MXUBoQ7kNvwGCsRaa&amp;_nc_oc=Adpf7s9l5wboEBQKUKtnQyhGEpEFoUXT4W4QG6_n2Dzer_OMpze0FUrjcmmqc7y6EccZwqRFm246D26hG6si5HRS&amp;_nc_zt=23&amp;_nc_ht=scontent-ord5-2.cdninstagram.com&amp;_nc_gid=aK6_L0iJr7zNs69brIUHqg&amp;_nc_ss=70789&amp;_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&amp;oh=00_AQVZ-MUZNBSJazINOSkr6zuAViasymNWr5rBC_fUNHYf7g&amp;oe=6B29763E" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">I gained 50,000 followers in 30 days 👀 and went from 1K views to 2.1M views… The secret? My Trial Re</span>
+                <span class="w-meta">♥ 1 849 · 💬 9 233   · Sidecar</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/DfFvetUGKJX/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-lax3-1.cdninstagram.com/v/t51.82787-15/870909120_18012435782989492_712850054264294752_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAxODgyNjk5MjM2NDc5NTk1Ng%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&amp;_nc_ohc=LuvyrG9AfYEQ7kNvwHkShFF&amp;_nc_oc=Ado5dk2ILROYCTqv5PZgXargoD-k82f5MUBlUbQ2ZlmRdy3O4VYgN0LWVX_e7kzCEe8&amp;_nc_zt=23&amp;_nc_ht=scontent-lax3-1.cdninstagram.com&amp;_nc_gid=DIYqtADFWm2YOBjQrzRTYA&amp;_nc_ss=70b8c&amp;_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&amp;oh=00_AQW0bd4chQ6Lp4YtFozKdxqBaxVOoo83CTIcVnKp816Upg&amp;oe=6B295F93" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">I gained 50,000 followers in 30 days 👀 and went from 1K views to 2.1M views… The secret? My Trial Re</span>
+                <span class="w-meta">♥ 1 446 · 💬 6 796   · Sidecar</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/DfC0tf3p33u/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-phl2-1.cdninstagram.com/v/t51.82787-15/870226848_18012224078989492_4970927668635232216_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAxODAwNTY0MjU4MjY1NDQ0Ng%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ3Mi5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&amp;_nc_ohc=cAJeHSxHmpYQ7kNvwG8j961&amp;_nc_oc=AdqidYLrjjxXKSSNz46HQWU_UZXvCw4Cl5aXs04x6B2b-aqcPSO54L3zuryPtJUwu1bimw65oOgCnxEx2M7jaowh&amp;_nc_zt=23&amp;_nc_ht=scontent-phl2-1.cdninstagram.com&amp;_nc_gid=AeuLSAVfmsGx0EVWYPgVnA&amp;_nc_ss=70789&amp;_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&amp;oh=00_AQWFvBhtmNl-VeXWvIGaImfx1GsSPZi4rqSZgfnvgfrtBg&amp;oe=6B2985CC" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">I can make 100 reels in 45 minutes 👀 this is one of my favorite productivity hacks because it lets m</span>
+                <span class="w-meta">♥ 448 · 💬 2 122   · Image</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/DgvEfbJpCeY/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-iad3-2.cdninstagram.com/v/t51.82787-15/952699930_18017857955989492_1922162228743647148_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA0ODQ3NDM0MTY3MTk3MDcxMg%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ3Mi5zZHIucmVndWxhcl9waG90by5DMi5BViJ9&amp;_nc_ohc=TIZT92W2ahkQ7kNvwFpHil7&amp;_nc_oc=Adp_8YkCgMd2QZ_yeY_KJXX8vas3St1qkzBVl-K75uaO9zD6-UVRENF5J19DIW_Lr0T59e4neEo1YWY9j5Bvw8i1&amp;_nc_zt=23&amp;_nc_ht=scontent-iad3-2.cdninstagram.com&amp;_nc_gid=TQaNhoS-JOAii7UbQ1MEig&amp;_nc_ss=70789&amp;_nc_ct=FQQlAhUILDwVCBUCJQQAAAA&amp;oh=00_AQUxLTslf-V96PCJ9QP8TwJ8d5XC-JS4p-S-9Nhp91YEFA&amp;oe=6B297C74" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">I can make 100 reels in 45 minutes 👀 this is one of my favorite productivity hacks because it lets m</span>
+                <span class="w-meta">♥ 436 · 💬 1 614   · Image</span>
+              </span></a></div>
+        </div><div class="w-acc">
+          <a class="w-handle" href="https://www.instagram.com/friday_marketing_/" target="_blank" rel="noopener">@friday_marketing_</a>
+          <div class="w-posts"><a class="w-post" href="https://www.instagram.com/p/Dga7d4TGHnG/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-bos5-1.cdninstagram.com/v/t51.82787-15/939119881_18044870816896497_5602233717128187613_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=105&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA0MjgwMjYwOTkyNDQ4MDYyNg%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci52aWRlb19maXJzdF9mcmFtZV90aHVtYm5haWwuQzMuSiJ9&amp;_nc_ohc=6QWUPlyjhIIQ7kNvwEfyBV8&amp;_nc_oc=AdrBv0MaLSHqmuFz9_m5IQGgr9K41tqVIPodE7pkUn6E_L6HZcBQ27wd0u5xIePN5vtBpDs2Zyiv43vyIp7vytbp&amp;_nc_zt=23&amp;_nc_ht=scontent-bos5-1.cdninstagram.com&amp;_nc_gid=5kshC56m0-OjcXpo_kFRjg&amp;_nc_ss=70789&amp;_nc_ct=FQQlFBUKLDwVCBUKJQQAAAA&amp;oh=00_AQVoNnPj6MiA44mjR8jK2xs240x9iU6Rjg5GjX1oaY1aGw&amp;oe=6B296D11" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">Christmas trends are here! ❤️ Fresh trends, new content ideas, and festive inspiration taking over s</span>
+                <span class="w-meta">♥ 1 116 · 💬 7   · Sidecar</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/Dg-1jU2DaCR/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-phx1-1.cdninstagram.com/v/t51.82787-15/958107351_18046896671896497_3464602815058733229_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=111&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA1MjY4MjEzODA2Njk2NDcxMg%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci52aWRlb19maXJzdF9mcmFtZV90aHVtYm5haWwuQzMuSiJ9&amp;_nc_ohc=SoGlRxaZ55AQ7kNvwGE399w&amp;_nc_oc=AdrTynViK868I9wu8SIUoStfP-wEX816ztR3FdvrH-uA3BWy3_fxllaXDnwwA_7l4yQ&amp;_nc_zt=23&amp;_nc_ht=scontent-phx1-1.cdninstagram.com&amp;_nc_gid=8vHc4vXkScHXpcSMV77BTA&amp;_nc_ss=70789&amp;_nc_ct=FQQlFBUKLDwVCBUKJQQAAAA&amp;oh=00_AQU4igPvUu1JgPjs0bhIOyGqZ0I2phUyt1Yiccjb8OuMEw&amp;oe=6B297E3B" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">December trends, part 2! ❤️ More fresh trends, creative content ideas, and festive inspiration to wr</span>
+                <span class="w-meta">♥ 308 · 💬 3   · Sidecar</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/DglFhULN4TZ/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://instagram.flas1-1.fna.fbcdn.net/v/t51.82787-15/944158817_18045349835896497_1031674522923588938_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA0NTY2NDExOTkwMDU3MDg0MTE4MDQ1MzQ5ODMyODk2NDk3.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&amp;_nc_ohc=vl8CT_ye_ssQ7kNvwEqXymA&amp;_nc_oc=AdrSY_Hcnmye4XE_tDFYTcJd3wj6ttM94vMabj6g0Mqmny-axcmw0dZll1Yupi48z498Bp73EF3ln8QNLUe8M2vf&amp;_nc_zt=23&amp;_nc_ht=instagram.flas1-1.fna&amp;_nc_gid=NqLXIMebgT8VBQl88O21lw&amp;_nc_ss=70389&amp;_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&amp;oh=00_AQX36ZHazP_V-ArQ1BBEO4SqYkdPBDLsY9Z-FYxg7nq_vg&amp;oe=6B296D97" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">Christmas is in the air. 🎄 Content created for @rainandrosela #RainAndRose #ChristmasMood #HolidaySe</span>
+                <span class="w-meta">♥ 46 · 💬 2 <span class="dim">▶ 3 921</span>  · Video</span>
+              </span></a></div>
+        </div><div class="w-acc">
+          <a class="w-handle" href="https://www.instagram.com/bukhashbrothers/" target="_blank" rel="noopener">@bukhashbrothers</a>
+          <div class="w-posts"><a class="w-post" href="https://www.instagram.com/p/DgQEi4OsxSP/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/924078034_18673620073000681_3081934716783040899_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAzOTc0ODg1NDc3NTc0NzcyNzE4NjczNjIwMDY3MDAwNjgx.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;_nc_aid=0&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&amp;_nc_ohc=j7y17FkC-8sQ7kNvwEhb3Gr&amp;_nc_oc=AdoFLalBjtIPK32bOlcM3a9sBH6oOnWlYmPnGRrwucuQMJdx0HchCVYReo6TVxc8qqkIB5QmX9ShxltacG0bGvBW&amp;_nc_zt=23&amp;_nc_ht=scontent-dfw5-1.cdninstagram.com&amp;_nc_gid=aoWi9tyuQDi9PT16E6ld2A&amp;_nc_ss=70789&amp;_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&amp;oh=00_AQU07h9aTXHmQjc4_GUoOeWAp5lAaxVn0uHirZUaS5NOpg&amp;oe=6B295406" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">From personal stories to perspectives on work, the BB team had a few things they wanted to know abou</span>
+                <span class="w-meta">♥ 920 · 💬 29 <span class="dim">▶ 142 202</span>  · Video</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/Df67FOXDNgs/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/907333138_18670764346000681_671629489234332483_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAzMzEyMDc0Mzk3NzY4MzQyMQ%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;_nc_aid=0&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTEyMi5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&amp;_nc_ohc=9byXikmnzEwQ7kNvwHezLh8&amp;_nc_oc=AdoEBCLi7idTrJoAQubP_s1IvfIdhXXQpC-skjgTjqKgQNFZf9iYaFos4pmOh526wXBPHf85zp_Ri5COiapUc5f8&amp;_nc_zt=23&amp;_nc_ht=scontent-atl3-2.cdninstagram.com&amp;_nc_gid=ZbSdjbl6r3RQtjABJhSZUg&amp;_nc_ss=70789&amp;_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&amp;oh=00_AQX0wmlIu3CHDtgSVqMX1WOvZS7LVZX0Ah1sz0Uqt5gKiw&amp;oe=6B29572E" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">GTA 6? We’ve been playing on creative mode since day one. 🎮</span>
+                <span class="w-meta">♥ 696 · 💬 15   · Sidecar</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/Df4c5CYDNLM/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-bos5-1.cdninstagram.com/v/t51.82787-15/916887087_18670755001000681_3561851711011391993_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=100&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAzMzA5ODU5NjM4MzIyNTQ3Mg%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;_nc_aid=0&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci52aWRlb19maXJzdF9mcmFtZV90aHVtYm5haWwuQzMuSiJ9&amp;_nc_ohc=ryHqpLXu_GAQ7kNvwGD8Y3x&amp;_nc_oc=AdoiN-4MjM_l9K_70_Js8rGoQin5_z2JRnIgiteCBs7ch7lcT31Bp-HKvz2KeFtkojusOLZdVW4S1SfgXsguhphc&amp;_nc_zt=23&amp;_nc_ht=scontent-bos5-1.cdninstagram.com&amp;_nc_gid=Ey09NZGTQGp8CH84yRUnFA&amp;_nc_ss=70789&amp;_nc_ct=FQQlFBUKLDwVCBUKJQQAAAA&amp;oh=00_AQVobA4Sw_E-aKmk9XV1848SOcWfc0jHSPSHmv4pByH2Qg&amp;oe=6B2961C5" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">Our CEO, Moadh Bukhash, took the stage at the MMA Conference for “NEXT! In Arabic-first AI,” discuss</span>
+                <span class="w-meta">♥ 546 · 💬 12   · Sidecar</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/Dgb6m9qJfdK/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/940214256_18674876134000681_1527910331525818759_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA0MzA4Mjg1NDczODI5NDYwMjE4Njc0ODc2MTMxMDAwNjgx.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;_nc_aid=0&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuYiJ9&amp;_nc_ohc=Chl7WdVNy6MQ7kNvwF3z8XX&amp;_nc_oc=AdoV30l9CTYVUHfxAPDJzHKRtF_CLa-CTFvR4Y24ZpzTHIbmUWMVnebJ4DNAE5oBSSU&amp;_nc_zt=23&amp;_nc_ht=scontent-sea5-2.cdninstagram.com&amp;_nc_gid=udfcwrvq8qf6N2u-NhV2DQ&amp;_nc_ss=70b8c&amp;_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&amp;oh=00_AQXEgxGlTW2rwyP2bVFXqR9-eWCdDBhWylsataTBaQkFSg&amp;oe=6B2951E5" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">Every memory we’ve made here is another reason to call the UAE home. Happy UAE National Day from all</span>
+                <span class="w-meta">♥ 129 · 💬 0 <span class="dim">▶ 5 821</span>  · Video</span>
+              </span></a></div>
+        </div><div class="w-acc">
+          <a class="w-handle" href="https://www.instagram.com/yoursocialteam/" target="_blank" rel="noopener">@yoursocialteam</a>
+          <div class="w-posts"><a class="w-post" href="https://www.instagram.com/p/Dg7e91kEYu0/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-mia5-2.cdninstagram.com/v/t51.82787-15/959483795_18428985673154859_8499524190785551376_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA1MTk2ODIyMTMwNTIzNzI1OQ%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci52aWRlb19maXJzdF9mcmFtZV90aHVtYm5haWwuQzMuSiJ9&amp;_nc_ohc=chwJYymzmXQQ7kNvwEAlXU7&amp;_nc_oc=AdqatYyDq4dIftOnG-zC-oNEzlAseLyb7Q2tDLw2hbQcUgpZIFSjBYafvACfzoEcBSk&amp;_nc_zt=23&amp;_nc_ht=scontent-mia5-2.cdninstagram.com&amp;_nc_gid=SpOD6zgGvA8fx02Q_sQzlw&amp;_nc_ss=70b8c&amp;_nc_ct=FQQlFBUKLDwVCBUKJQQAAAA&amp;oh=00_AQVSGWENh3sNeAG66DUaQ46fbn8rlwNs1est7CJCQl-u9Q&amp;oe=6B295FEB" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">November Instagram Early Trends - Week 3 🤌 and our Canva templates that help you create these in min</span>
+                <span class="w-meta">♥ 323 · 💬 119   · Sidecar</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/Dg-TsCaEf0D/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-mia5-2.cdninstagram.com/v/t51.82787-15/958132485_18429158221154859_3941512989566859799_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA1Mjc2MjU4NjYyMTUzNzExNQ%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci52aWRlb19maXJzdF9mcmFtZV90aHVtYm5haWwuQzMuSiJ9&amp;_nc_ohc=gAbRq-J6SBwQ7kNvwFJh6Ic&amp;_nc_oc=AdqiUZp47cINwVvfjc52biy6bUWv7K--1vIUDKyQoApuAkY1kNtK8ISD8a0gn0rbtPUXf8Vm-LqPYYWLNyK01b99&amp;_nc_zt=23&amp;_nc_ht=scontent-mia5-2.cdninstagram.com&amp;_nc_gid=KhzoNW5IMQ_-ydbBiuAPRA&amp;_nc_ss=70389&amp;_nc_ct=FQQlFBUKLDwVCBUKJQQAAAA&amp;oh=00_AQUKcdq-rUTDdtK1GD_PgmTRipLLsbJikc9JurLw3HvpOA&amp;oe=6B2982BC" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">2026 Wrapped but make it Instagram Trends!⁠ 😍 These are just a few of our favorite trends we turned </span>
+                <span class="w-meta">♥ 98 · 💬 13   · Sidecar</span>
+              </span></a></div>
+        </div><div class="w-acc">
+          <a class="w-handle" href="https://www.instagram.com/loombylagree/" target="_blank" rel="noopener">@loombylagree</a>
+          <div class="w-posts"><a class="w-post" href="https://www.instagram.com/p/DgdZB-yS0Dn/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://instagram.ffar1-2.fna.fbcdn.net/v/t51.82787-15/943078223_17938175505420888_3927122431841660167_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=102&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA0MzQ5ODEyNzc0NjYxMzQ3OTE3OTM4MTc1NTAyNDIwODg4.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&amp;_nc_ohc=Si0CRZ6oaGEQ7kNvwHT-TXj&amp;_nc_oc=AdrtYGxpb0ZeCNe2DBgI0Dvt18LpPL49ZMFGGjt_hWOHDaya_dlkFoYEXJmDRl1HcfoHUL0uFhbifRZcgwKU9dQh&amp;_nc_zt=23&amp;_nc_ht=instagram.ffar1-2.fna&amp;_nc_gid=S7rtjHD_pYqB68dZoaEmrg&amp;_nc_ss=70789&amp;_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&amp;oh=00_AQVBtJMn47EMi4yOmxHZJ29wzxKDXbz8oDZ4yzJdqCAIWg&amp;oe=6B2965F7" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">Strength, movement, and good energy, every session is a step closer to becoming your strongest self.</span>
+                <span class="w-meta">♥ 174 · 💬 23 <span class="dim">▶ 12 574</span>  · Video</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/Dg1HHYvxFWa/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/958132141_17939644575420888_419274725820912727_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=105&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA1MDE3NDczMzgyMjc0Mzk2MjE3OTM5NjQ0NTY5NDIwODg4.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&amp;_nc_ohc=XIarqjNBGZQQ7kNvwGCTVw0&amp;_nc_oc=AdpCfDj7EAoDbLnXNUzRgNVdKT9oYGJe-kG_IpmdJOJ2Bykaln4Ph9GzywiaEDcHOsI&amp;_nc_zt=23&amp;_nc_ht=scontent-iad3-1.cdninstagram.com&amp;_nc_gid=YEvuoF76-4esjHOFnzw45A&amp;_nc_ss=70b8c&amp;_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&amp;oh=00_AQULjcNldAuj69PTl9MwGKl2yP2KNFmgeh-c-HTODhADXQ&amp;oe=6B29638C" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">We asked. They answered. No filter, just LOOM energy. 😏🔥 From the moves that burn to the ones that m</span>
+                <span class="w-meta">♥ 95 · 💬 10 <span class="dim">▶ 5 704</span>  · Video</span>
+              </span></a></div>
+        </div><div class="w-acc">
+          <a class="w-handle" href="https://www.instagram.com/mycreatorapp/" target="_blank" rel="noopener">@mycreatorapp</a>
+          <div class="w-posts"><a class="w-post" href="https://www.instagram.com/p/DgZjFbFO4qS/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-den2-1.cdninstagram.com/v/t51.82787-15/938850181_17921923479466535_472264361788812169_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA0MjQxNjQ0NDg0NTgyMDU2MjE3OTIxOTIzNDc2NDY2NTM1.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&amp;_nc_ohc=TsIA7TI0qi8Q7kNvwHZtiWT&amp;_nc_oc=AdoX_fHE7FLbfyDSNa814b7kH38oWH-BTR9CslnRRqZcEaoK6CdIcSXPZOWmYXsYctg&amp;_nc_zt=23&amp;_nc_ht=scontent-den2-1.cdninstagram.com&amp;_nc_gid=cHpzIz-EbOzjen-VH7rqwQ&amp;_nc_ss=70b8c&amp;_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&amp;oh=00_AQUeHH6UcXsgePhrIe597DobX7fXTTnWQeyGx4PZIO9zKA&amp;oe=6B297278" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">🌟IDEAS INSTEAD OF VLOGMAS🌟 December is the time of vlogmas BUT if don’t like vlogmas or don’t have t</span>
+                <span class="w-meta">♥ 34 · 💬 0 <span class="dim">▶ 850</span>  · Video</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/DgQBIIyKo4f/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-mia5-2.cdninstagram.com/v/t51.82787-15/932248128_17921506983466535_7603439266403740050_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=108&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAzOTczMzgyMjk4NTI0NDE5MTE3OTIxNTA2OTgwNDY2NTM1.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&amp;_nc_ohc=qJVpN2L5zakQ7kNvwH4ODwM&amp;_nc_oc=Adp_gCbE0odv9JOnjMu-7r8u0rQL8aaUF9gSQtMSFgo9jiht7e5nJBkWflT3eIghdFw&amp;_nc_zt=23&amp;_nc_ht=scontent-mia5-2.cdninstagram.com&amp;_nc_gid=azPtfbY1oQMdMyoi06uALA&amp;_nc_ss=70789&amp;_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&amp;oh=00_AQUWtgQPX-ttnORAD68e9TP4YS4dBDnVRLCK8N1nbSqDUA&amp;oe=6B2984C1" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">This super cool edit can be done in 10’’ literally 🤭 #mycreatorapp #contentcreator #appforcreators #</span>
+                <span class="w-meta">♥ 32 · 💬 0 <span class="dim">▶ 825</span>  · Video</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/DgZuEOpK6qG/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://instagram.fagc1-1.fna.fbcdn.net/v/t51.82787-15/939517143_17921930382466535_3583906267779344796_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=101&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA0MjQ2NDc0MTI4MjI2MTYzODE3OTIxOTMwMzc2NDY2NTM1.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEzMjAuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLl9BIn0%3D&amp;_nc_ohc=7zCIy__vXsAQ7kNvwG3B4s4&amp;_nc_oc=AdrfyS6gGjYjvA1oWgLJwBW9zbqUsWW3CID6FmOasG6v5-rajn4-At0nGveTM65S1SRvK6Jr1-1roUjtludiyeBq&amp;_nc_zt=23&amp;_nc_ht=instagram.fagc1-1.fna&amp;_nc_gid=NI3ynzwqp0EpcWbuO1eauA&amp;_nc_ss=70789&amp;_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&amp;oh=00_AQWyLxzScxAgYSVzdbLZP1J7LuI25MrEnzE-kZL0B5rhcw&amp;oe=6B298180" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">🎄HOW TO MASTER VLOGMAS🎄 It’s Vlogmas season and here are our tricks on how you can stand out this Ch</span>
+                <span class="w-meta">♥ 32 · 💬 0 <span class="dim">▶ 819</span>  · Video</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/Dgo94FHDfqn/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/943654942_17922569652466535_7123964196756926330_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=111&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA0Njc1NTQ5OTY1OTI3OTE2MQ%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci52aWRlb19maXJzdF9mcmFtZV90aHVtYm5haWwuQzMuSiJ9&amp;_nc_ohc=k_dxG0cE-cwQ7kNvwE6XAJo&amp;_nc_oc=AdpWaspLoA2MWmv7_JBIhEAdjEnvgNFuTal8_h_obF3NbpT-_XSjbPNQlYQM0davG6g&amp;_nc_zt=23&amp;_nc_ht=scontent-iad3-1.cdninstagram.com&amp;_nc_gid=_jmns12khnO7BVLThRyglQ&amp;_nc_ss=70b8c&amp;_nc_ct=FQQlFBUKLDwVCBUKJQQAAAA&amp;oh=00_AQVni4eOMMWFOdsz0tknwksyfvuauOJWXyGRp8riYtqPYg&amp;oe=6B297FA1" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">Your December content cheat sheet just dropped. ✨ Less scrolling, more creating. #MyCreatorApp #Dece</span>
+                <span class="w-meta">♥ 24 · 💬 0   · Sidecar</span>
+              </span></a></div>
+        </div><div class="w-acc">
+          <a class="w-handle" href="https://www.instagram.com/kartiadesigns/" target="_blank" rel="noopener">@kartiadesigns</a>
+          <div class="w-posts"><a class="w-post" href="https://www.instagram.com/p/DgmfIpymzhO/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-lga3-2.cdninstagram.com/v/t51.82787-15/942452418_18423079090083397_5307615053774511350_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=110&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA0NjA1ODI0OTMwOTA3NTUzNA%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&amp;_nc_ohc=Z2v3Q--CsQEQ7kNvwHNMq5f&amp;_nc_oc=AdqwP4Z4JSu7N9PMhnC1Mr6HwZo8OluEvXgXK4NVBlEgOxyPq59mQB8CkFicEGVBDB8&amp;_nc_zt=23&amp;_nc_ht=scontent-lga3-2.cdninstagram.com&amp;_nc_gid=4Xb2Bp0xhrMQ_v15Mw08pg&amp;_nc_ss=70b8c&amp;_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&amp;oh=00_AQUGBM75j0xpeMpwDCBoyR5LSPtuzp0V_y0Hux1ckkJQwg&amp;oe=6B2984D1" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">Honest confession: For years, the most expensive resource in my business was the one I never put on </span>
+                <span class="w-meta">♥ 32 · 💬 1   · Image</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/DfquQE2H0Si/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/887399625_18419753947083397_2095152854115625986_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAyODQxMjcyMTUzMjczMjYxMw%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&amp;_nc_ohc=IUDgukOeueIQ7kNvwFHVfnI&amp;_nc_oc=AdpQ2-wShpwYYNwCRFltaYQ8pcBLtAR-EiS8t9qjHQDZyXqB4WzUWHuEFTbDBGRQT5iSt70FeAjVzaiIhyRSjsCE&amp;_nc_zt=23&amp;_nc_ht=scontent-sjc6-1.cdninstagram.com&amp;_nc_gid=i1cm_oGQ_ivhJC8MnBcBhQ&amp;_nc_ss=70b8c&amp;_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&amp;oh=00_AQVZBczDiNa_nXgzFW2h133zT14dgZiAG6EROxuEq5TovA&amp;oe=6B296108" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">Your Google reviews are being read. So are your replies. Customers will leave a review about anythin</span>
+                <span class="w-meta">♥ 18 · 💬 3   · Sidecar</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/Dfy4UEUksNi/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/902825764_18420431581083397_5309836284329975797_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=103&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDAzMTUzMjI4NjA4NDMwMTY2NjE4NDIwNDMxNTc4MDgzMzk3.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEwODAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMuQSJ9&amp;_nc_ohc=QlsqYVzkgOoQ7kNvwGNmMXC&amp;_nc_oc=Adr9m6sDCBGlW6NOjvbp4cw2AC86EvOTriflq2hOmN61FdiuAbakk__Meo3i0MsUwSY&amp;_nc_zt=23&amp;_nc_ht=scontent-dfw5-1.cdninstagram.com&amp;_nc_gid=dbfWLbaxC4q3ZCfaoUlHuQ&amp;_nc_ss=70b8c&amp;_nc_ct=FQQlBhUKLDwVCBUEJQQAAAA&amp;oh=00_AQUii9txnOppjGOyz_5cwnA6DX0X4ICPtZEnmAhlUUxSZA&amp;oe=6B2969FB" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">Hire the marketing team that is just as invested in your business as you are. Our team is incredibly</span>
+                <span class="w-meta">♥ 13 · 💬 1 <span class="dim">▶ 354</span>  · Video</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/Dgwdx65kTVL/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-iad3-1.cdninstagram.com/v/t51.82787-15/947987756_18423593992083397_8307419459503379690_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=109&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA0ODg2NzAzODg1MjEwMTQ1MQ%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&amp;_nc_ohc=bKbANjPRh_0Q7kNvwEw3_ka&amp;_nc_oc=Adqi9A8iTvX5hFAXRXWwMBiiNI8v-hSKgD4zEboalhulLMV6FL_L_CMu2bSJIePznOfAeHlMc4yBM5TpAgdFuYfq&amp;_nc_zt=23&amp;_nc_ht=scontent-iad3-1.cdninstagram.com&amp;_nc_gid=EDOQOD9PTqxmAYt0ZArgqg&amp;_nc_ss=70789&amp;_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&amp;oh=00_AQX85sTTeO8DAR5nT3hGk_EKvFCc-c0HNuo94W_elrh0Qg&amp;oe=6B296462" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">No photos were taken. Only coffee orders. 🧊☕ Our last Kartia team day of the year somehow snuck up o</span>
+                <span class="w-meta">♥ 10 · 💬 0   · Image</span>
+              </span></a></div>
+        </div><div class="w-acc">
+          <a class="w-handle" href="https://www.instagram.com/yourtemplateclub/" target="_blank" rel="noopener">@yourtemplateclub</a>
+          <div class="w-posts"><a class="w-post" href="https://www.instagram.com/p/Dgz5r-rFuk_/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-phx1-1.cdninstagram.com/v/t51.82787-15/952361954_18135785153496808_97663595036508353_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=107&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA0OTgzNDAxODAwOTIzNjIwNQ%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&amp;_nc_ohc=BUQCTKoIYocQ7kNvwGKOkkZ&amp;_nc_oc=AdpoH3CiWnS7IjFp2HJtEgL44tXAVQVyPWz4ztslc17RqpQiaq_Gmk8-kAFQir-GZCE&amp;_nc_zt=23&amp;_nc_ht=scontent-phx1-1.cdninstagram.com&amp;_nc_gid=P2L1NKc1cnmMgW3KAMiELg&amp;_nc_ss=70b8c&amp;_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&amp;oh=00_AQX991bqWq9Fxz5biUxpc_3VMb13Rh2Ko_hIN35P_zY1pg&amp;oe=6B295061" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">New trend templates every Monday, 3,000+ template library, AND a pack designed with a post per day e</span>
+                <span class="w-meta">♥ 29 · 💬 3   · Sidecar</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/Dg-MXuKDTWk/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-lga3-2.cdninstagram.com/v/t51.82787-15/966320071_18136263359496808_6943486387627940124_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=100&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA1MjczMTEyMTM0Njg4NTAyOA%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&amp;_nc_ohc=m3zplqfSilwQ7kNvwE2WB3C&amp;_nc_oc=AdqClPsmxCkqf6931RHR_2trRy3JR9JvLMkvPNpFsFF3fTXmZy8uWUWrjlkUrzJk57wrXEY9CoigB5U21xz5Dc0n&amp;_nc_zt=23&amp;_nc_ht=scontent-lga3-2.cdninstagram.com&amp;_nc_gid=_vvRVEQUU83wfsDUbonLFA&amp;_nc_ss=70789&amp;_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&amp;oh=00_AQXadetPqFotT66KfZbgQCCaHMXCNsg5oq0EZvxOrveXAQ&amp;oe=6B295157" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">✨NEW✨ Monthly Content Pack for January just dropped inside of @yourtemplateclub 🤩⁠ ⁠ So no more waki</span>
+                <span class="w-meta">♥ 16 · 💬 8   · Image</span>
+              </span></a><a class="w-post" href="https://www.instagram.com/p/DhAxLAgseJR/" target="_blank" rel="noopener">
+              <span class="thumb w-thumb" style="--tile:linear-gradient(135deg,#833AB4,#FD1D1D,#FCB045)">
+                <span class="glyph-mono">IG</span><img class="thumb-img" src="https://scontent-lga3-3.cdninstagram.com/v/t51.71878-15/966276425_1739919514509593_8988288420243762428_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA1MzQ1NTkyNTM3NTI2MzMxMzIxODgxODQyMDg0NTEyMTc%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuSyJ9&amp;_nc_ohc=Ei-P4dYq1TgQ7kNvwGANPp9&amp;_nc_oc=AdoO6obi-jl5L7qK3fw3SJz5Z8trfko2OW0P6Tn7p08pYPE-fFvcqOpxbvx9-nqh62lsHX_otL9soCE5ylD3WGhE&amp;_nc_zt=23&amp;_nc_ht=scontent-lga3-3.cdninstagram.com&amp;_nc_gid=ciTe2gQyzEK5GhvIhwteNA&amp;_nc_ss=70789&amp;_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&amp;oh=00_AQV2AfMgy8s6jzlzfJvbXqpBThhis_QzGvwZLbPEyfe6cQ&amp;oe=6B29744F" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="w-body">
+                <span class="w-cap">This template is already made for you! Comment &quot;TRENDZ&quot; below and I&#x27;ll send you the link to grab it </span>
+                <span class="w-meta">♥ 10 · 💬 5 <span class="dim">▶ 723</span>  · Video</span>
+              </span></a></div>
+        </div></div></section>
+    </main>
+    <footer>
+      <p>Vygenerováno 2026-12-17 v 09:10 · StudyFi Trend Radar. Data z veřejných zdrojů; výběr, klastrování a StudyFi úhly píše Claude.</p>
+    </footer></body>
+</html>
