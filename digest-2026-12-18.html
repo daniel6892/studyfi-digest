@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>StudyFi Trend Radar · 2026-12-18</title>
+<style>
+:root{
+  --paper:#f6f7f9; --ink:#15171d; --ink-soft:#545a66; --dim:#8b909c;
+  --line:#e7e9ee; --line-soft:#eef0f3; --card:#ffffff;
+  --accent:#6d5efc; --accent-soft:#efedfe; --chip-bg:#eef0f4; --radius:9px;
+  --shadow:0 1px 2px rgba(18,20,26,.05), 0 1px 1px rgba(18,20,26,.03);
+  --heat-1:#e8564a; --heat-2:#f0913a; --heat-3:#3b82c4;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0f1014; --ink:#e7e9ef; --ink-soft:#a6abb8; --dim:#6d727e;
+    --line:#232630; --line-soft:#1b1d25; --card:#16181f;
+    --accent:#8b7dff; --accent-soft:#1e1b2e; --chip-bg:#1d2028;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="light"]{
+  --paper:#f6f7f9; --ink:#15171d; --ink-soft:#545a66; --dim:#8b909c;
+  --line:#e7e9ee; --line-soft:#eef0f3; --card:#ffffff;
+  --accent:#6d5efc; --accent-soft:#efedfe; --chip-bg:#eef0f4;
+  --shadow:0 1px 2px rgba(18,20,26,.05), 0 1px 1px rgba(18,20,26,.03);
+}
+:root[data-theme="dark"]{
+  --paper:#0f1014; --ink:#e7e9ef; --ink-soft:#a6abb8; --dim:#6d727e;
+  --line:#232630; --line-soft:#1b1d25; --card:#16181f;
+  --accent:#8b7dff; --accent-soft:#1e1b2e; --chip-bg:#1d2028;
+  --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--font); font-size:15px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:800px; margin:0 auto; padding:0 24px 72px}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono); font-size:.85em; background:var(--chip-bg); padding:1px 6px; border-radius:5px}
+
+.top{
+  max-width:800px; margin:0 auto; padding:34px 24px 24px;
+}
+.brand{display:flex; align-items:center; gap:11px}
+.mark{
+  width:32px; height:32px; border-radius:9px; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center; color:#fff;
+  background:var(--accent);
+}
+.mark svg{width:18px; height:18px}
+.logo{font-size:20px; font-weight:700; letter-spacing:-.02em}
+.tag{font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--dim); font-weight:600}
+.head-meta{display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:16px; font-size:13px; color:var(--ink-soft)}
+.head-meta .date{font-family:var(--mono); font-variant-numeric:tabular-nums}
+.head-meta strong{color:var(--ink); font-weight:650}
+.budget{font-family:var(--mono); font-size:12px; color:var(--dim)}
+
+section{margin-top:56px}
+h2{font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+  color:var(--ink-soft); margin:0 0 4px; text-wrap:balance}
+.sub{margin:0 0 22px; color:var(--dim); font-size:13px; max-width:60ch; line-height:1.5}
+.quiet{color:var(--dim); font-style:italic; font-size:13.5px}
+
+/* --- Trend Radar --- */
+.dot{width:32px;height:32px;border-radius:9px;background:var(--accent);flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;color:#fff}
+.dot svg{width:17px;height:17px}
+.brand h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--dim);font-weight:600}
+
+.slabel{display:flex;align-items:baseline;gap:10px;margin:0 0 5px}
+.slabel h2{margin:0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft)}
+.count{font-size:12px;color:var(--dim);font-family:var(--mono)}
+.sdesc{margin:0 0 8px;font-size:13px;color:var(--dim);max-width:58ch;line-height:1.5}
+
+.rgroup{display:flex;align-items:baseline;gap:10px;margin:26px 0 2px}
+.rflag{font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+
+.radar .trend{display:flex;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
+.radar .trend:last-child{border-bottom:0}
+.rank{flex:0 0 auto;width:34px;font-family:var(--mono);font-size:26px;font-weight:600;
+  color:var(--ink);letter-spacing:-.03em;line-height:1;padding-top:2px}
+.radar .trend:nth-child(n+4) .rank{color:var(--dim)}
+.tbody{flex:1;min-width:0}
+.head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.headline{font-size:18px;font-weight:700;line-height:1.34;letter-spacing:-.01em;margin:0;color:var(--ink)}
+.headline a:hover{color:var(--accent)}
+.reach{flex:0 0 auto;text-align:right;min-width:92px}
+.reach .rnum{font-family:var(--mono);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.reach .rlbl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-top:1px}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 16px}
+.chip{font-size:11px;font-weight:600;color:var(--ink-soft);background:var(--chip-bg);padding:3px 9px;border-radius:20px}
+.chip.cat{color:#fff;background:var(--accent)}
+.chip.src{font-family:var(--mono);font-weight:500}
+.chip.fyi{color:var(--heat-2);background:color-mix(in srgb,var(--heat-2) 14%,transparent)}
+.chip.t-direct{color:#12915a;background:color-mix(in srgb,#12b76a 14%,transparent)}
+.chip.t-meme{color:var(--accent);background:var(--accent-soft)}
+.chip.t-careful{color:var(--heat-2);background:color-mix(in srgb,var(--heat-2) 14%,transparent)}
+
+/* přepínací filtry */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.fbtn{font:inherit;font-size:13px;font-weight:600;color:var(--ink-soft);
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:6px 14px;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.fbtn:hover{border-color:var(--accent)}
+.fbtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.rwrap{scroll-margin-top:12px}
+.def{display:grid;grid-template-columns:92px 1fr;gap:6px 14px;font-size:13.5px}
+.def dt{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:700;padding-top:3px}
+.def dd{margin:0;color:var(--ink-soft);line-height:1.5}
+.def dd.studyfi{color:var(--ink)}
+.def .play{color:var(--accent)}
+.def b{color:var(--ink);font-weight:650}
+
+/* edtech konkurence */
+.comp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;margin-top:6px}
+.comp-row{display:flex;align-items:center;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line-soft)}
+.comp-row:last-child{border-bottom:0}
+.comp-logo{width:34px;height:34px;border-radius:8px;flex:0 0 auto;display:flex;align-items:center;
+  justify-content:center;color:#fff;font-weight:700;font-size:13px;font-family:var(--mono)}
+.comp-b{flex:1;min-width:0}
+.comp-b .cn{font-weight:650;font-size:14px}
+.comp-b .cd{font-size:12.5px;color:var(--ink-soft)}
+.comp-tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;flex:0 0 auto}
+.t-new{color:var(--heat-1);background:color-mix(in srgb,var(--heat-1) 13%,transparent)}
+.t-watch{color:var(--heat-3);background:color-mix(in srgb,var(--heat-3) 13%,transparent)}
+@media (max-width:560px){
+  .head-row{flex-direction:column-reverse;align-items:flex-start}
+  .reach{text-align:left}
+  .def{grid-template-columns:1fr;gap:2px}.def dt{padding-top:9px}
+}
+
+/* kalendář */
+.cal-grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.cal-card{
+  background:var(--card); border:1px solid var(--line);
+  border-left:3px solid var(--phase); border-radius:var(--radius); padding:18px 20px;
+  box-shadow:var(--shadow);
+}
+.cal-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px}
+.phase-pill{
+  font-size:11px; font-weight:700; color:#fff; background:var(--phase);
+  padding:3px 10px; border-radius:20px; letter-spacing:.02em;
+}
+.cal-when{font-size:13px; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+.cal-when strong{font-size:18px; color:var(--phase)}
+.cal-card h3{margin:0 0 5px; font-size:15px; font-weight:700}
+.market{font-size:11px; color:var(--dim); font-weight:600; letter-spacing:.05em}
+.cal-gist{margin:0; font-size:13px; color:var(--ink-soft)}
+.cal-note{margin:10px 0 0; font-size:12px; color:var(--dim); border-left:2px solid var(--line); padding-left:10px}
+.cal-ideas{margin:12px 0 0; padding-left:16px; font-size:13px; color:var(--ink-soft)}
+.cal-ideas li{margin:3px 0}
+
+/* zvuky */
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius);
+  background:var(--card); box-shadow:var(--shadow)}
+table{width:100%; border-collapse:collapse; font-size:13px; min-width:460px}
+thead th{
+  text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.06em;
+  color:var(--dim); font-weight:600; padding:13px 18px; border-bottom:1px solid var(--line);
+}
+td{padding:14px 18px; border-bottom:1px solid var(--line-soft)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--accent-soft)}
+.num{text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums}
+.s-name{display:flex; align-items:center; gap:12px}
+.s-tile{
+  flex:0 0 auto; width:30px; height:30px; border-radius:7px; color:#fff;
+  background:linear-gradient(135deg,#69C9D0,#EE1D52);
+  display:flex; align-items:center; justify-content:center;
+}
+.s-tile svg{width:15px; height:15px}
+.s-name a{font-weight:600}
+.s-author{color:var(--dim)}
+.badge{
+  font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--accent); background:var(--accent-soft); padding:1px 7px; border-radius:5px; margin-left:8px;
+}
+
+/* trendy */
+.trend{display:flex; gap:16px; padding:20px 0; border-bottom:1px solid var(--line-soft)}
+.trend:last-child{border-bottom:0}
+.thumb{
+  position:relative; flex:0 0 auto; width:52px; height:52px; border-radius:10px;
+  background:var(--tile); color:#fff; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+}
+.thumb svg{width:24px; height:24px}
+.glyph-mono{font-family:var(--mono); font-weight:700; font-size:16px; letter-spacing:-.02em}
+.thumb-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.rank-badge{
+  position:absolute; bottom:0; right:0; min-width:16px; height:16px; padding:0 3px;
+  background:rgba(0,0,0,.62); color:#fff; font-family:var(--mono); font-size:10px;
+  font-weight:600; display:flex; align-items:center; justify-content:center;
+  border-top-left-radius:6px; letter-spacing:-.02em;
+}
+.dim{color:var(--dim)}
+
+/* dnešní tah (TL;DR) */
+.tldr{
+  display:flex; gap:16px; align-items:flex-start; margin-top:28px;
+  background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent);
+  border-radius:var(--radius); padding:18px 22px; box-shadow:var(--shadow);
+}
+.tldr-label{
+  flex:0 0 auto; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+  color:var(--accent); padding-top:3px;
+}
+.tldr p{margin:0; font-size:15px; line-height:1.55; color:var(--ink)}
+.tld-tag{display:inline-block; font-size:11px; font-weight:700; color:#fff; background:var(--phase);
+  padding:2px 9px; border-radius:20px; margin-right:6px}
+
+/* brief — trend jako hotový úhel na post */
+.brief{display:flex; gap:16px; padding:22px 0; border-bottom:1px solid var(--line-soft)}
+.brief:last-child{border-bottom:0}
+.brief-body{min-width:0; flex:1}
+.brief-head{display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-bottom:10px}
+.angle{font-size:13px; font-weight:700; letter-spacing:.01em; color:var(--ink); text-transform:uppercase}
+.moment-hook{font-size:16px; font-weight:700; color:var(--ink); line-height:1.4; letter-spacing:-.01em}
+.moment-hook:hover{color:var(--accent)}
+.sig{font-size:11px; font-weight:600; color:var(--ink-soft); background:var(--chip-bg);
+  padding:2px 9px; border-radius:20px}
+.ideas{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px}
+.ideas li{font-size:13px; line-height:1.5; color:var(--ink-soft); padding-left:16px; position:relative}
+.ideas li::before{content:"›"; position:absolute; left:0; color:var(--accent); font-weight:700}
+.ideas strong{color:var(--ink); font-weight:650}
+.src-line{display:inline-block; margin-top:12px; font-size:12px; color:var(--dim); text-decoration:none}
+.src-line:hover{color:var(--accent)}
+.src-from{color:var(--dim)}
+.src-tag{font-family:var(--mono); font-size:11px; background:var(--chip-bg); padding:2px 7px;
+  border-radius:5px; color:var(--ink-soft)}
+
+/* Co natočit — konkrétní posty (Claude) */
+.posts{display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.post{background:var(--card); border:1px solid var(--line); border-top:3px solid var(--cat);
+  border-radius:var(--radius); padding:20px 22px; display:flex; flex-direction:column; gap:11px;
+  box-shadow:var(--shadow)}
+.post-head{display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.post-cat{font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+  color:#fff; background:var(--cat); padding:3px 9px; border-radius:20px}
+.post-title{font-size:14px; font-weight:700; color:var(--ink)}
+.post-hook{margin:0; font-size:16px; font-weight:650; line-height:1.4; color:var(--ink); letter-spacing:-.01em}
+.post-shots{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:5px;
+  font-size:13px; line-height:1.5; color:var(--ink-soft)}
+.post-shots li{padding-left:3px}
+.post-cap{margin:0; font-size:13px; color:var(--ink-soft); line-height:1.5}
+.post-tags{display:flex; flex-wrap:wrap; gap:6px}
+.ptag{font-size:11px; color:var(--accent); background:var(--accent-soft); padding:2px 8px;
+  border-radius:20px; font-weight:500}
+.post-foot{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--dim);
+  border-top:1px solid var(--line-soft); padding-top:12px; margin-top:2px}
+.p-sound{color:var(--ink-soft); font-weight:600}
+
+/* sledované účty (watch) */
+.watch-grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.w-acc{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px 22px; box-shadow:var(--shadow)}
+.w-handle{display:inline-block; font-weight:700; font-size:14px; margin-bottom:14px}
+.w-posts{display:flex; flex-direction:column; gap:14px}
+.w-post{display:flex; gap:12px; align-items:center; color:inherit; text-decoration:none}
+.w-post:hover .w-cap{color:var(--accent)}
+.w-thumb{width:44px; height:44px; border-radius:9px}
+.w-thumb .glyph-mono{font-size:13px}
+.w-body{min-width:0; flex:1; display:flex; flex-direction:column; gap:4px}
+.w-cap{font-size:13px; line-height:1.4; color:var(--ink);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.w-meta{font-size:11px; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+
+footer{max-width:800px; margin:40px auto 0; padding:24px; border-top:1px solid var(--line);
+  font-size:12px; color:var(--dim)}
+footer p{margin:0}
+@media (max-width:520px){
+  .cal-grid, .posts, .watch-grid{grid-template-columns:1fr}
+  main{padding:0 18px 40px}
+  .top{padding:26px 18px 20px}
+  section{margin-top:44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+    <header class="top">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+        <div>
+          <div class="kicker">StudyFi · Trend Radar</div>
+          <h1>Co teď letí na sítích</h1>
+        </div>
+      </div>
+      <div class="head-meta">
+        <span class="date">2026-12-18</span>
+        <span><strong>0</strong> celosvětových · <strong>5</strong> trhů</span>
+      </div>
+    </header>
+    <main>
+      <div class="slabel"><h2>Makrotrendy</h2><span class="count">co se dá chytit a předělat</span></div><p class="sdesc">Co se teď šíří po sítích — vybrané hijackovatelné momenty. U každého <b>StudyFi úhel</b> = jak to remaknout (u citlivých aspoň meme/parodie). Přepínej filtry.</p><div class="filters"><button class="fbtn active" data-f="all">Vše</button><button class="fbtn" data-f="world">🌍 Svět</button><button class="fbtn" data-f="cz">🇨🇿 CZ</button><button class="fbtn" data-f="sk">🇸🇰 SK</button><button class="fbtn" data-f="de">🇩🇪 DE / DACH</button><button class="fbtn" data-f="pl">🇵🇱 PL</button><button class="fbtn" data-f="latam">🌎 LATAM</button></div><div class="rwrap" data-region="world"><div class="rgroup"><span class="rflag">🌍 Celosvětové</span><span class="count">virální momenty</span></div><p class="quiet">Dnes žádný dostatečně silný celosvětový makrotrend.</p></div><div class="rwrap" data-region="cz"><div class="rgroup"><span class="rflag">🇨🇿 CZ</span><span class="count">z médií</span></div><div class="radar"><article class="trend">
+          <div class="rank">1</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.seznamzpravy.cz/clanek/sport-fotbal-dalsi-cech-co-sestrelil-bayern-uz-se-nebojim-niceho-rika-hlozkuv-tata-323130" target="_blank" rel="noopener">Hložkův táta a čeští fotbalisté v Evropě</a></p>
+              <div class="reach">
+                <div class="rnum">55</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:55%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">sport</span><span class="chip t-meme">reakce/stitch</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Český fotbalista opět porazil Bayern Mnichov a jeho táta to komentuje s hláškou &#x27;už se nebojím ničeho&#x27;.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Reels formát &#x27;táta flexuje&#x27; - použít hlášku &#x27;už se nebojím ničeho&#x27; jako zvuk pod klip studenta, co dokončil těžkou zkoušku nebo projekt na poslední chvíli. Caption: &#x27;Když odevzdáš seminárku 5 minut před deadlinem&#x27;.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">2</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.idnes.cz/zpravy/zahranicni/elizabeth-holmesova-soud-zruseni-podvod-usa-rizeni-testy-spolecnost-theranos.A261218_074305_zahranicni_mikp#utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=zpravodaj&amp;utm_content=main" target="_blank" rel="noopener">Theranos: Holmes chce zrušit rozsudek</a></p>
+              <div class="reach">
+                <div class="rnum">48</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:48%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">byznys/tech</span><span class="chip t-direct">carousel</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Elizabeth Holmes, odsouzená zakladatelka podvodného startupu Theranos, žádá na základě nových dat o zrušení rozsudku.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Carousel &#x27;Největší startupové podvody historie&#x27; s Theranos jako hlavní story - edukativní úhel o kritickém myšlení a ověřování zdrojů, co se hodí i při psaní seminárek. Hook: &#x27;Tahle holka nakecala investorům miliardy - takhle poznáš fake data&#x27;.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">3</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.idnes.cz/brno/zpravy/jirikovsky-bitcoinova-kauza-bitcoinovy-dar-vazba-soud-brno.A261218_080606_brno-zpravy_icer#utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=zpravodaj&amp;utm_content=main" target="_blank" rel="noopener">Kauce v bitcoinech</a></p>
+              <div class="reach">
+                <div class="rnum">40</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:40%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">kuriozita</span><span class="chip t-meme">meme</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Obžalovaný Jiřikovský znovu žádá o propuštění z vazby a nabízí státu kauci zaplacenou v bitcoinech.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Meme formát: &#x27;Platit kauci v bitcoinech vs. platit skripta v drobných&#x27; - skeč, kde student u zkoušky nabízí vyučujícímu &#x27;alternativní platbu&#x27; za lepší známku. Lehká satira na kryptoměny mezi mladými.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">4</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.idnes.cz/zpravy/revue/spolecnost/mark-zuckerberg-je-poctvrte-otcem-dockali-se-s-manzelkou-prvniho-syna.A261218_000822_lidicky_zar#utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=zpravodaj&amp;utm_content=main" target="_blank" rel="noopener">Zuckerberg počtvrté otcem</a></p>
+              <div class="reach">
+                <div class="rnum">50</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:50%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">celebrity</span><span class="chip t-meme">reakce/stitch</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Mark Zuckerberg a jeho manželka čekají čtvrté dítě, tentokrát poprvé syna.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Krátké video &#x27;Zuckerberg má 4 děti, ale pořád nedal lidem edit button na Instagramu&#x27; - lehká recese na Meta produkty spojená s tím, jak StudyFi aspoň poslouchá feedback uživatelů.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">5</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.idnes.cz/olomouc/zpravy/nocni-zakaz-prodeje-alkoholu-radnice-olomouc-prostejov-prerov.A261217_994946_olomouc-zpravy_stk#utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=zpravodaj&amp;utm_content=main" target="_blank" rel="noopener">Zákaz nočního prodeje alkoholu</a></p>
+              <div class="reach">
+                <div class="rnum">35</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:35%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">lifestyle</span><span class="chip t-direct">přímo chytit</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Olomouc zvažuje zákaz nočního prodeje alkoholu, jinde v ČR k tomu zatím přistupují skepticky.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Carousel/anketa na TikToku: &#x27;Měl by být zákaz nočního prodeje alkoholu i u vás?&#x27; s propojením na téma studentského života a balance mezi večírky a učením - StudyFi jako nástroj, co pomůže zvládnout obojí bez chaosu.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">6</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://denikn.cz/2283004/vikend-bez-politiky-proc-byste-se-meli-chopit-jehlic-a-hacku-nebo-zasednout-k-sicimu-stroji/" target="_blank" rel="noopener">Víkend bez politiky - ruční práce</a></p>
+              <div class="reach">
+                <div class="rnum">30</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:30%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">trend</span><span class="chip t-direct">before/after</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Článek doporučuje o víkendu vyměnit politiku za pletení, háčkování nebo šití jako formu odpočinku.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Before/after video: &#x27;Víkend plný scrollování vs. víkend s hobby, co tě dobije&#x27; - ukázat studenta, jak si místo doomscrollingu dá 20 minut na něco kreativního a pak se líp soustředí na učení se StudyFi.</dd>
+            </dl>
+          </div>
+        </article></div></div><div class="rwrap" data-region="sk"><div class="rgroup"><span class="rflag">🇸🇰 SK</span><span class="count">z médií</span></div><div class="radar"><article class="trend">
+          <div class="rank">1</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline">15letý fotbalový zázrak</p>
+              <div class="reach">
+                <div class="rnum">55</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:55%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">sport</span><span class="chip t-meme">reakce/stitch</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Patnáctiletý hráč nastoupil v nejvyšší slovenské lize a Žilina si ho chrání jako budoucí hvězdu.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Reels formát &#x27;on v 15 letech vs. já v 15 letech&#x27; – rozestřih kluka hrajícího ligu a studenta co ve 23:00 řeší, že zapomněl na referát. Caption: &#x27;někteří lidi prostě level up dřív, my to doženeme u skript.&#x27;</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">2</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline">Předražené čepice pro policisty</p>
+              <div class="reach">
+                <div class="rnum">40</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:40%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">politika absurdno</span><span class="chip t-meme">meme</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Opozice žaluje vládu mimo jiné kvůli podezřele drahým čepicím nakoupeným pro policii.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Meme formát: &#x27;Stát: čepice za 3x cenu / Já: nemůžu si dovolit učebnici za 15 eur.&#x27; Krátký skit, kde student počítá, kolik skript by koupil za cenu jedné &#x27;státní čepice&#x27;.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">3</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.aktuality.sk/clanok/dTGmolU/s-francuzom-idete-na-vino-s-nemcom-na-pivo-absolventi-prezradili-co-ich-skola-v-anglictine-naucila-o-realnom-biznise/" target="_blank" rel="noopener">Co nás angličtina ve škole fakt naučila</a></p>
+              <div class="reach">
+                <div class="rnum">45</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:45%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">vzdělání</span><span class="chip t-direct">carousel</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Absolventi vtipně shrnuli, že ze školní angličtiny si odnesli hlavně klišé typu &#x27;s Francouzem na víno, s Němcem na pivo&#x27;.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Carousel &#x27;Co tě škola naučila vs. co fakt potřebuješ&#x27; – slide 1: klišé o národech, slide 2: jak StudyFi pomáhá reálně mluvit anglicky na zkoušky a pohovory, ne jen память frází.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">4</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline">Sebastian Stan a norská sociálka</p>
+              <div class="reach">
+                <div class="rnum">50</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:50%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">celebrity</span><span class="chip t-meme">reakce/stitch</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Herec Sebastian Stan mluví o tom, jak se jako otec snaží držet dítě dál od algoritmů internetu.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Duet/reakce video: &#x27;I Marvel herec bojuje s brainrotem u dětí – a ty?&#x27; Lehký hook na to, jak StudyFi pomáhá nahradit scrollování efektivním učením, ne zákazem telefonu.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">5</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.aktuality.sk/clanok/PzlsV2a/z-novinky-sa-stal-europsky-vzor-slovensky-zalohovy-system-boduje-efektivitou-aj-nizkymi-nakladmi/" target="_blank" rel="noopener">Slovenský zálohový systém jako vzor Evropy</a></p>
+              <div class="reach">
+                <div class="rnum">35</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:35%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">tech/udržitelnost</span><span class="chip t-direct">přímo chytit</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Slovenský systém zálohování lahví se stal evropským vzorem díky efektivitě a nízkým nákladům.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Krátké &#x27;did you know&#x27; video: &#x27;Naše zálohy jsou teď vzor pro celou Evropu&#x27; + paralela, že i malé systémové změny (jako plánování učení) dělají velký rozdíl – hook na studijní návyky po malých krocích.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">6</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline">Ministr se vymlouvá na pravici</p>
+              <div class="reach">
+                <div class="rnum">38</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:38%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">politika meme</span><span class="chip t-meme">meme</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Ministr práce řekl, že má opravovat chyby předchozí pravicové vlády ohledně druhého penzijního pilíře.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Meme: &#x27;Ministr: to pokazili oni, já to opravuju / Ty: učitel to zadal blbě, já to budu řešit o půlnoci.&#x27; Krátký skit s captionem &#x27;výmluvy level: politik&#x27;.</dd>
+            </dl>
+          </div>
+        </article></div></div><div class="rwrap" data-region="de"><div class="rgroup"><span class="rflag">🇩🇪 DE / DACH</span><span class="count">z médií</span></div><div class="radar"><article class="trend">
+          <div class="rank">1</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.spiegel.de/politik/deutschland/bundestag-abgeordnete-von-die-linke-und-afd-fehlen-am-haeufigsten-a-d7960b90-5d62-4069-a9b8-566563f57043#ref=rss" target="_blank" rel="noopener">Poslanci chybí víc než студенti</a></p>
+              <div class="reach">
+                <div class="rnum">55</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:55%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">politika/absurdno</span><span class="chip t-meme">meme</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Poslanci z Die Linke a AfD mají nejvyšší absenci v Bundestagu ze všech stran.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Krátké video/skit: &#x27;Poslanci vs. my o pondělní ranní přednášce&#x27; — split screen, poslanec s omluvenkou &#x27;měl jsem důležitý telefonát&#x27; vs. student s &#x27;nestihl jsem budík&#x27;. Caption: aspoň někdo chápe, že pondělí je zlo.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">2</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.spiegel.de/wirtschaft/unternehmen/unternehmer-martin-herrenknecht-hausverbot-fuer-cem-oezdemir-wegen-wahlkampfvideo-a-ce1916a4-7e9c-406e-843b-7ba1a08bb399#ref=rss" target="_blank" rel="noopener">Podnikatel vykázal ministra kvůli videu</a></p>
+              <div class="reach">
+                <div class="rnum">50</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:50%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">politika/absurdno</span><span class="chip t-meme">parodie</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Podnikatel Martin Herrenknecht dal zákaz vstupu ministru Cem Özdemirovi kvůli jeho volebnímu videu natočenému v jeho firmě.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Skit: &#x27;Když si nahraješ TikTok ve škole bez svolení a pak tě vyhodí z učebny&#x27; — přeházet scénu do třídy, učitel = podnikatel, student = ministr natáčející &#x27;reels prezentaci&#x27;. Hook: &#x27;Pro natáčení obsahu vždy potřebuješ povolení (i když to vypadá jako drama z politiky).&#x27;</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">3</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.tagesschau.de/video/video-1702900.html" target="_blank" rel="noopener">Bývalý ministr dostal podmínku</a></p>
+              <div class="reach">
+                <div class="rnum">45</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:45%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">politika/meme</span><span class="chip t-meme">meme</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Bývalý německý ministr dopravy Scheuer byl odsouzen k podmíněnému trestu v kauze s mýtným.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Meme formát: &#x27;Ministr dostal podmínku za to, že si nedal pozor na papíry&#x27; = ty, když odevzdáš seminárku o den později a čekáš trest od profesora. Caption: &#x27;Aspoň ty nemusíš k soudu, stačí omluvný e-mail.&#x27;</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">4</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.spiegel.de/sport/fussball/conference-league-sc-freiburg-nach-schockmoment-um-gegnerischen-torwart-im-achtelfinale-a-08eabbdf-a77d-4071-91ca-7ae65874c5af#ref=rss" target="_blank" rel="noopener">Freiburg v osmifinále po dramatu s brankářem</a></p>
+              <div class="reach">
+                <div class="rnum">40</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:40%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">sport</span><span class="chip t-meme">reakce/stitch</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>SC Freiburg postoupil do osmifinále Konferenční ligy po šokujícím momentu kolem soupeřova brankáře.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Krátká reakce/duet na klip zápasu s komentářem StudyFi hlasu: &#x27;Když tě stres z brankáře připomene stresu z posledních 5 minut zkoušky.&#x27; Použít slow-mo moment + text overlay &#x27;ten pocit, když nevíš, co se právě stalo (ani u fotbalu, ani u matiky)&#x27;.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">5</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.spiegel.de/politik/deutschland/silvester-tierschutzbeauftragte-silvia-breher-fordert-strengere-regeln-fuers-boellern-a-a7dccb4b-5d37-4308-9b2a-6738b575183a#ref=rss" target="_blank" rel="noopener">Přísnější pravidla na silvestrovské pyro</a></p>
+              <div class="reach">
+                <div class="rnum">35</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:35%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">lifestyle/trend</span><span class="chip t-direct">carousel</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Ochránkyně zvířat žádá přísnější pravidla pro odpalování ohňostrojů o Silvestru.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Carousel &#x27;Silvestr podle StudyFi&#x27;: slide 1 &#x27;plánuješ studovat do Nového roku?&#x27;, slide 2 &#x27;realita: ohňostroje a chaos venku&#x27;, slide 3 &#x27;tip: sluchátka + StudyFi plán na klidné učení i o svátcích&#x27;. Lehký humor, žádné moralizování o zvířatech, jen životní styl studenta.</dd>
+            </dl>
+          </div>
+        </article></div></div><div class="rwrap" data-region="pl"><div class="rgroup"><span class="rflag">🇵🇱 PL</span><span class="count">z médií</span></div><div class="radar"><article class="trend">
+          <div class="rank">1</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://wiadomosci.gazeta.pl/swiat/7,198075,33186124,premier-norwegii-zaniepokojony-rozwojem-ai-proponuje-wylacznik.html?utm_source=RSS&amp;utm_medium=RSS&amp;utm_campaign=10199882" target="_blank" rel="noopener">Vypínač na umělou inteligenci</a></p>
+              <div class="reach">
+                <div class="rnum">55</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:55%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">tech/AI</span><span class="chip t-meme">reakce/stitch</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Norský premiér navrhuje zavést nouzový vypínač pro umělou inteligenci kvůli obavám z jejího vývoje.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Reels video: &#x27;Když ti premiér chce vypnout ChatGPT uprostřed psaní seminárky&#x27; — rychlý skit s panikou studenta. Pak plynule na pointu: StudyFi AI nikdy nevypneme, protože ti nepomáhá opisovat, ale pochopit látku.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">2</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://wydarzenia.interia.pl/kraj/news-1300-zl-emerytury-dorota-wziela-sprawy-we-wlasne-rece-tak-se,nId,23586928" target="_blank" rel="noopener">Důchod 1300 zł a vlastní iniciativa</a></p>
+              <div class="reach">
+                <div class="rnum">35</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:35%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">lifestyle/finance</span><span class="chip t-direct">carousel</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Žena s nízkým důchodem si vzala řešení své finanční situace do vlastních rukou.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Carousel na IG: &#x27;5 způsobů, jak si přivydělat jako student, když ti rodiče říkají ať si poradíš sám&#x27;. Napojit na humor &#x27;Dorota by byla hrdá&#x27; a dát tipy na brigády/stipendia.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">3</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://wydarzenia.interia.pl/interia-blizej-swiata/news-financial-times-pracujesz-z-palantem-to-dla-firmy-ogromny-ko,nId,23588424" target="_blank" rel="noopener">Kolega blbec stojí firmu peníze</a></p>
+              <div class="reach">
+                <div class="rnum">40</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:40%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">práce/lifestyle</span><span class="chip t-meme">skeč</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Analýza Financial Times ukazuje, že práce s nepříjemným kolegou firmu reálně finančně poškozuje.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Skit: &#x27;Ten jeden spolužák ve skupinovém projektu, co tě stojí body = ten kolega z FT článku&#x27;. Payoff: StudyFi ti pomůže zvládnout part za něj, než abys řešil drama.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">4</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://wydarzenia.interia.pl/interia-blizej-swiata/news-the-spectator-byly-oficer-gru-ujawnia-po-czym-mozna-poznac-s,nId,23588289" target="_blank" rel="noopener">Jak poznat špiona podle bývalého agenta GRU</a></p>
+              <div class="reach">
+                <div class="rnum">45</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:45%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">kuriozita</span><span class="chip t-meme">parodie</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Bývalý důstojník ruské vojenské rozvědky GRU prozradil, podle čeho lze poznat špiona.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Parodie formou &#x27;jak poznat&#x27; videa: &#x27;Jak poznat, že spolužák opisuje z tvého sešitu podle bývalého agenta GRU&#x27; — absurdní návod s detektivní hudbou, končí tipem na StudyFi jako bezpečnou alternativu k opisování.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">5</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://wydarzenia.interia.pl/kraj/news-lataja-jak-kurczaki-bez-glow-psl-kontra-lewica-atmosfera-w-r,nId,23589837" target="_blank" rel="noopener">Vláda lítá jako kuřata bez hlavy</a></p>
+              <div class="reach">
+                <div class="rnum">50</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:50%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">politika/meme</span><span class="chip t-meme">meme</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Ve vládní koalici panuje podle vyjádření politiků chaotická atmosféra, přirovnaná k &#x27;kuřatům bez hlavy&#x27;.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Meme formát: video kuřat bez hlavy s titulkem &#x27;Studenti týden před zkouškami&#x27; vs. &#x27;Ty se StudyFi plánem&#x27;. Klasický before-after chaos vs. organizace, humorně a bez urážky politiků přímo.</dd>
+            </dl>
+          </div>
+        </article></div></div><div class="rwrap" data-region="latam"><div class="rgroup"><span class="rflag">🌎 LATAM</span><span class="count">z médií</span></div><div class="radar"><article class="trend">
+          <div class="rank">1</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.clarin.com/internacional/jay-shetty-ex-monje-coach-desarrollo-personal-resalta-valor-desconectar-personas-felices-toman-serio-haciendo-dejan-ir-terminan_0_p5IucVUfua.html" target="_blank" rel="noopener">Jay Shetty o nutnosti vypnout telefon</a></p>
+              <div class="reach">
+                <div class="rnum">40</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:40%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">lifestyle</span><span class="chip t-direct">carousel</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Bývalý mnich a kouč osobního rozvoje tvrdí, že šťastní lidé se pravidelně odpojují od mobilu a sociálních sítí.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Carousel &#x27;3 triky na digital detox během zkouškového&#x27; s hookem &#x27;Scrolluješ místo učení? Tohle fakt funguje.&#x27; Propojit s AI plánovačem studia ve StudyFi, který ti pomůže nastavit bloky bez telefonu.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">2</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.eltiempo.com/colombia/barranquilla/tiene-14-anos-muchas-medallas-sudamericanas-y-una-pared-en-la-que-ya-no-caben-mas-trofeos-este-es-gabriel-el-prodigioso-ajedrecista-barranquillero-3610230" target="_blank" rel="noopener">14letý kluk se zdí plnou medailí</a></p>
+              <div class="reach">
+                <div class="rnum">30</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:30%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">sport</span><span class="chip t-meme">reakce/stitch</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Čtrnáctiletý jihoamerický sportovec má tolik ocenění, že mu na stěnu už nestačí místo pro další trofeje.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Reakční video &#x27;když máš 14 a víc úspěchů než my za celý život&#x27; s humorným twistem na time management. Propojit s tipem, jak StudyFi pomáhá skloubit tréninky, kroužky a školu bez chaosu.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">3</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.jornada.com.mx/2026/12/17/ciencias/a06n2cie?partner=rss" target="_blank" rel="noopener">Záře oceánů jako stopa mimozemského života</a></p>
+              <div class="reach">
+                <div class="rnum">45</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:45%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">věda</span><span class="chip t-direct">přímo chytit</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Vědci zkoumají, zda by lesk oceánů na jiných planetách mohl prozradit existenci mimozemského života.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Krátké edukativní video &#x27;věda za 30 vteřin&#x27; vysvětlující objev jednoduchým jazykem, hook: &#x27;Mohli bychom najít mimozemšťany díky lesknoucím se oceánům?&#x27; Zakončit CTA na AI vysvětlovač složitých vědeckých témat ve StudyFi.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">4</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.bbc.com/mundo/articles/cmn0ddr3kr22o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Čínské firmy platí za hraní her</a></p>
+              <div class="reach">
+                <div class="rnum">50</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:50%;background:var(--heat-2)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">tech/trend</span><span class="chip t-meme">reakce/stitch</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Čínské společnosti najímají a platí mladým Afričanům za to, že hrají videohry.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Reakční video &#x27;dream job nebo brigáda budoucnosti?&#x27; s diskuzí o netradičních přivýdělcích pro studenty. Propojit s tipem, jak si StudyFi pomáhá naplánovat čas mezi brigádou a školou.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">5</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.clarin.com/estados-unidos/despidieron-meta-luego-mude-familia-corea-sur-menor-costo-vida-ayuda-desarrollar-empresa-emergente_0_79tkEb1Oai.html" target="_blank" rel="noopener">Vyhozen z Mety, zachránila ho Jižní Korea</a></p>
+              <div class="reach">
+                <div class="rnum">35</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:35%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">kariéra</span><span class="chip t-direct">before/after</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Muž po propuštění z Mety se s rodinou přestěhoval do Jižní Koreje, kde mu nižší životní náklady pomohly začít znovu.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Formát before-after: &#x27;Vyhodili ho z práce snů - takhle to otočil.&#x27; Propojit s myšlenkou, že i studijní neúspěch (špatná známka, vyhozený projekt) jde otočit s dobrým plánem - ukázat AI replán studia ve StudyFi.</dd>
+            </dl>
+          </div>
+        </article><article class="trend">
+          <div class="rank">6</div>
+          <div class="tbody">
+            <div class="head-row">
+              <p class="headline"><a href="https://www.clarin.com/internacional/amancio-ortega-hombre-rico-espana-90-anos-ano-deseando-volver-hacerlo-tradicion-lejos-negocios_0_Uc6UZw8Gf7.html" target="_blank" rel="noopener">90letý miliardář se těší do práce</a></p>
+              <div class="reach">
+                <div class="rnum">30</div><div class="rlbl">dosah</div>
+                <div class="bar"><span style="width:30%;background:var(--heat-3)"></span></div>
+              </div>
+            </div>
+            <div class="chips"><span class="chip cat">motivace</span><span class="chip t-meme">meme</span></div>
+            <dl class="def">
+              <dt>Co se stalo</dt><dd>Nejbohatší muž Španělska v 90 letech říká, že se celý rok těší, až bude zase pracovat.</dd>
+              <dt class="play">StudyFi úhel</dt><dd class="studyfi">Motivační meme karta s citátem a textem &#x27;když ti říkaj, že škola je jen nutná zlo - tenhle 90letý milionář má jiný názor.&#x27; Hook propojit s myšlenkou najít radost ve studiu díky AI, co dělá učení méně otravné.</dd>
+            </dl>
+          </div>
+        </article></div></div><script>(function(){var b=document.querySelectorAll(".fbtn");var g=document.querySelectorAll(".rwrap");b.forEach(function(x){x.addEventListener("click",function(){b.forEach(function(y){y.classList.remove("active")});x.classList.add("active");var f=x.dataset.f;g.forEach(function(w){w.style.display=(f==="all"||w.dataset.region===f)?"":"none"})})})})();</script>
+      <section><h2>🎯 Co natočit — konkrétní posty</h2><p class="sub">Napsáno Claudem na míru dnešním trendům a zvukům. Vezmi a natoč — hook, záběry, caption, zvuk.</p><div class="posts"><article class="post" style="--cat:#e8564a">
+          <div class="post-head">
+            <span class="post-cat">Kalendář</span>
+            <span class="post-title">23 dní do zkouškového</span>
+          </div>
+          <p class="post-hook">🎬 23 dní. Ještě to stíháš naplánovat.</p>
+          <ol class="post-shots"><li>Ty u stolu s kalendářem/telefonem, scrolluješ datum zkoušek</li><li>Zoom na StudyFi — rozklikáváš si předměty a termíny do plánu</li><li>Odkládáš telefon s klidným úsměvem, piješ kafe</li></ol>
+          <p class="post-cap">✍️ Zkouškový chaos začíná v hlavě, ne v knížkách — tak si ho teď na 23 dní dopředu vyřeš.</p>
+          <div class="post-tags"><span class="ptag">#zkouskove</span><span class="ptag">#vysokaskola</span><span class="ptag">#studyfi</span><span class="ptag">#planovani</span><span class="ptag">#studentskyzivot</span></div>
+          <div class="post-foot"><span class="p-sound">🎵 original sound</span><span class="p-why">💡 Fáze přípravy = lidi chtějí klid a kontrolu, ne strach — hook nabízí plán místo paniky.</span></div>
+        </article><article class="post" style="--cat:#e8564a">
+          <div class="post-head">
+            <span class="post-cat">Kalendář</span>
+            <span class="post-title">Zkouškové ještě nestrašák</span>
+          </div>
+          <p class="post-hook">🎬 Zatím máš navrch. Využij to.</p>
+          <ol class="post-shots"><li>Rozdělený obraz: &#x27;teď&#x27; (v klidu u učení) vs &#x27;za 3 týdny&#x27; (představa chaosu)</li><li>Ukázka jak si v appce rozděluješ látku po dnech</li><li>Checkmark animace — první týden hotový</li></ol>
+          <p class="post-cap">✍️ Ten kdo si teď udělá plán, nebude za 3 týdny ten, co breká nad poznámkami v knihovně ve 3 ráno.</p>
+          <div class="post-tags"><span class="ptag">#studyfi</span><span class="ptag">#zkouskove</span><span class="ptag">#vysokaskola</span><span class="ptag">#studyplan</span><span class="ptag">#examseason</span></div>
+          <div class="post-foot"><span class="p-sound">🎵 оригинальный звук</span><span class="p-why">💡 Kontrast &#x27;teď vs. později&#x27; motivuje k akci bez vyvolání paniky, sedí na fázi přípravy.</span></div>
+        </article><article class="post" style="--cat:#6d5efc">
+          <div class="post-head">
+            <span class="post-cat">Studijní</span>
+            <span class="post-title">Mickey Mouse předměty meme</span>
+          </div>
+          <p class="post-hook">🎬 Mám Mickey Mouse hodiny a i tak jsem v chaosu</p>
+          <ol class="post-shots"><li>Ty ukazuješ rozvrh s &#x27;lehkými&#x27; předměty, přesto hora poznámek</li><li>Scrolling přes zmatený Google Doc / roztříděné papíry</li><li>StudyFi srovná všechny předměty do jednoho přehledu</li></ol>
+          <p class="post-cap">✍️ I ‚lehké‘ předměty tě dostanou, když to všechno držíš jen v hlavě.</p>
+          <div class="post-tags"><span class="ptag">#studying</span><span class="ptag">#college</span><span class="ptag">#examseason</span><span class="ptag">#university</span><span class="ptag">#finalsweek</span></div>
+          <div class="post-foot"><span class="p-sound">🎵 original sound</span><span class="p-why">💡 Přímo kopíruje virální formát (rel 8.65) a nabízí řešení na bolest, které si diváci sami poznají.</span></div>
+        </article><article class="post" style="--cat:#6d5efc">
+          <div class="post-head">
+            <span class="post-cat">Studijní</span>
+            <span class="post-title">AI pomáhá, neopisuje</span>
+          </div>
+          <p class="post-hook">🎬 AI tě nezachrání, pokud jí dovolíš myslet za tebe</p>
+          <ol class="post-shots"><li>Ty píšeš otázku do AI chatu o tématu z přednášky</li><li>AI vysvětluje pojem jednoduše, ty si to přeformuluješ vlastními slovy</li><li>Zápisek v sešitě — &#x27;pochopil jsem, ne jen zkopíroval&#x27;</li></ol>
+          <p class="post-cap">✍️ Nejlepší AI trik na zkouškové: nech si vysvětlit, co nechápeš — ne napsat esej za tebe.</p>
+          <div class="post-tags"><span class="ptag">#studytok</span><span class="ptag">#examseason</span><span class="ptag">#aistudy</span><span class="ptag">#vysokaskola</span><span class="ptag">#chapani</span></div>
+          <div class="post-foot"><span class="p-sound">🎵 оригинальный звук</span><span class="p-why">💡 Řeší konkrétní bolest z trendu (AI cheating tip) a staví appku jako nástroj na pochopení, ne podvádění.</span></div>
+        </article><article class="post" style="--cat:#6d5efc">
+          <div class="post-head">
+            <span class="post-cat">Studijní</span>
+            <span class="post-title">iPad notes glow up</span>
+          </div>
+          <p class="post-hook">🎬 Před iPadem vs. teď s AI poznámkami</p>
+          <ol class="post-shots"><li>Staré rozházené papírové poznámky, škrtané a nečitelné</li><li>Přepnutí na tablet/telefon — čisté, AI-tříděné poznámky ve StudyFi</li><li>Rychlý scroll přes přehledně seřazené předměty</li></ol>
+          <p class="post-cap">✍️ Nejde o to mít drahý tablet, jde o to konečně vědět, kde co máš.</p>
+          <div class="post-tags"><span class="ptag">#studytok</span><span class="ptag">#ipadnotes</span><span class="ptag">#goodnotes</span><span class="ptag">#studyfi</span><span class="ptag">#organizace</span></div>
+          <div class="post-foot"><span class="p-sound">🎵 Classic classical gymnopedie solo piano(1034554)</span><span class="p-why">💡 Formát &#x27;before vs after&#x27; je overeně virální (rel 5.83) a klidná klavírní hudba sedí na estetiku transformace.</span></div>
+        </article><article class="post" style="--cat:#6d5efc">
+          <div class="post-head">
+            <span class="post-cat">Studijní</span>
+            <span class="post-title">Esej review za minutu</span>
+          </div>
+          <p class="post-hook">🎬 Tohle ti ukáže, kde esej vlastně kulhá</p>
+          <ol class="post-shots"><li>Nahráváš esej do appky</li><li>AI feedback se objeví — konkrétní věty, co vylepšit</li><li>Ty přepisuješ a odesíláš s úlevou</li></ol>
+          <p class="post-cap">✍️ Feedback za pár minut místo čekání na konzultaci, co stejně nestihneš před deadlinem.</p>
+          <div class="post-tags"><span class="ptag">#studytok</span><span class="ptag">#learnontiktok</span><span class="ptag">#esej</span><span class="ptag">#studyfi</span><span class="ptag">#skoladeadline</span></div>
+          <div class="post-foot"><span class="p-sound">🎵 original sound</span><span class="p-why">💡 Navazuje na trend s essay review (rel 5.83) a nabízí rychlou, konkrétní úlevu bez korporátního znění.</span></div>
+        </article><article class="post" style="--cat:#6d5efc">
+          <div class="post-head">
+            <span class="post-cat">Studijní</span>
+            <span class="post-title">Study with me klid</span>
+          </div>
+          <p class="post-hook">🎬 Tichý study vlog, co tě fakt uklidní</p>
+          <ol class="post-shots"><li>Cozy stůl, svíčka, telefon s appkou otevřenou vedle sešitu</li><li>Ty si odškrtáváš úkoly v appce jeden po druhém</li><li>Pohled z okna, klidná hudba, žádný stres</li></ol>
+          <p class="post-cap">✍️ Někdy stačí hodina v klidu a plán, co víš, že funguje.</p>
+          <div class="post-tags"><span class="ptag">#study</span><span class="ptag">#studymotivation</span><span class="ptag">#cozy</span><span class="ptag">#studyfi</span><span class="ptag">#quietstudy</span></div>
+          <div class="post-foot"><span class="p-sound">🎵 Classic classical gymnopedie solo piano(1034554)</span><span class="p-why">💡 Kopíruje oblíbený &#x27;study with me&#x27; formát a klavír umocňuje pocit klidu, co appka prodává v této fázi.</span></div>
+        </article></div></section>
+      
+      <section><h2>🎵 Trending zvuky</h2>
+      <p class="sub">Zvuk je na TikToku větší páka než hook. Berte shora — <code>original</code> roste i umírá rychleji.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Zvuk</th><th class="num">Videí</th><th class="num">⌀ zhlédnutí</th><th>Autor</th></tr></thead>
+        <tbody><tr>
+          <td class="s-name">
+            <span class="s-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5V6.2l9-1.8v9.4"/><circle cx="6.6" cy="17.5" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></span>
+            <a href="https://www.tiktok.com/@naibarbone/video/7700263068894285089" target="_blank" rel="noopener">original sound</a><span class="badge">original</span></td>
+          <td class="num">31</td>
+          <td class="num">939 500</td>
+          <td class="s-author">Olivia Reeves| CRNA| The</td>
+        </tr><tr>
+          <td class="s-name">
+            <span class="s-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5V6.2l9-1.8v9.4"/><circle cx="6.6" cy="17.5" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></span>
+            <a href="https://www.tiktok.com/@m4rshrytk4/video/7691254173307784455" target="_blank" rel="noopener">оригинальный звук</a><span class="badge">original</span></td>
+          <td class="num">4</td>
+          <td class="num">373 125</td>
+          <td class="s-author">Диляра Спаркл 🌟⋆.ೃ࿔*:･</td>
+        </tr><tr>
+          <td class="s-name">
+            <span class="s-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5V6.2l9-1.8v9.4"/><circle cx="6.6" cy="17.5" r="2.4"/><circle cx="15.6" cy="15.5" r="2.4"/></svg></span>
+            <a href="https://www.tiktok.com/@aarham.dent/video/7715575704326311190" target="_blank" rel="noopener">Classic classical gymnopedie solo piano(1034554)</a></td>
+          <td class="num">2</td>
+          <td class="num">392 050</td>
+          <td class="s-author">Lyrebirds music</td>
+        </tr></tbody>
+      </table></div></section>
+      <section class="cal"><h2>⏰ Kalendář — tohle víte dopředu</h2><p class="sub">Newsjacking je loterie. Maturitu a zkouškové znáte předem.</p><div class="cal-grid">
+        <article class="cal-card" style="--phase:#8a8a99">
+          <div class="cal-top">
+            <span class="phase-pill">• 🌱 PŘÍPRAVA</span>
+            <span class="cal-when">za <strong>23</strong> dní</span>
+          </div>
+          <h3>Zimní zkouškové (VŠ) <span class="market">CZ</span></h3>
+          <p class="cal-gist">Ještě je čas — prodávejte plán, ne záchranu.</p>
+          <p class="cal-note">Leden–únor. Druhá největší vlna roku.</p>
+          <ul class="cal-ideas"><li>Hodnotový obsah: jak si rozvrhnout učení, aby ses nezbláznil</li><li>&#x27;Začni teď a poděkuješ si&#x27; — klid, systém, žádná panika</li><li>Nízká urgence, vysoká důvěra. Tady se buduje publikum, neprodává.</li></ul>
+        </article></div></section>
+      
+    </main>
+    <footer>
+      <p>Vygenerováno 2026-12-18 v 09:08 · StudyFi Trend Radar. Data z veřejných zdrojů; výběr, klastrování a StudyFi úhly píše Claude.</p>
+    </footer></body>
+</html>
